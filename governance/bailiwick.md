@@ -32,6 +32,21 @@ A bailiwick must be statable in one charter and one promise. If it needs two set
 
 A marker-bound product Skill is delivered through the product's Depot generation and installed as a managed seat; its absence from the repository proves nothing.
 
+### Charter skeleton
+
+Governed-repository `AGENTS.md` files use one canonical Markdown skeleton. `Plumb` `document.*` rules under [PerishLab/plumb#831](https://github.com/PerishLab/plumb/issues/831) lock the presence and order of these headings; rollout is [PerishLab/.github#237](https://github.com/PerishLab/.github/issues/237). Prose and subsections inside each block remain owned by the bailiwick.
+
+The H1 and H2 headings are single words. They map one-to-one onto the five Standing conditions and the Charter `Contains` list.
+
+1. `# <Bailiwick>` — title plus a short governance wayfinder preamble.
+2. `## Question` — explored capability boundary, and who carried the cost before.
+3. `## Responsibility` — owned responsibility and core objects.
+4. `## Invariants` — hard behavioral, state, and custody invariants.
+5. `## Non-goals` — explicit exclusions that define the boundary.
+6. `## Authorities` — native records, CLI/OpenAPI/config/source authority surfaces, and optional `### Gaps` for phased transitions.
+7. `## Verification` — deterministic local checks and proof commands.
+8. `## Exit` — split, handoff, or retirement condition, or `unknown` with its reason.
+
 ## Boundary change
 
 A bailiwick carries no version of its own. The versions of what it ships belong to those artifacts, not to the boundary they were built under.
