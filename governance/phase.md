@@ -1,28 +1,14 @@
 # Issue Phase
 
-Phase names the main kind of work currently remaining on an Issue. Its truth
-is one organization-only native GitHub single-select Issue field, with these
-meanings:
+Phase 表示 Issue 当前尚待完成的主要工作类别。组织专用的 GitHub 原生单选 Issue 字段是唯一权威。
 
-- **Clarify:** clarify the outcome, scope, responsibility or decision.
-- **Deliver:** produce the deliverable the Issue promises.
-- **Verify:** check delivered results against that promise using real evidence.
-- **Settle:** complete remaining disposition, handoff and formal settlement.
+- **Clarify** 澄清结果、范围、权责或待决事项。
+- **Deliver** 产出 Issue 承诺的交付物。
+- **Verify** 以真实证据对照承诺验证结果。
+- **Settle** 处理剩余事项、完成交接与正式结案。
 
-An Issue may skip a phase or return to an earlier one with a stated basis;
-these meanings do not impose a universal sequence. Its native handoff records
-the basis, remaining conditions and exact resume conditions. Unset means
-unclassified, never Clarify by default. Unavailable reads and invalid or changed
-schema remain explicit unknowns or refusals, not empty values.
+Issue 可跳过阶段，也可说明依据后退回前一阶段。原生交接须记录该依据、剩余条件和确切恢复条件。未设置表示尚未分类，禁止默认作 Clarify。读取不可用、schema 无效或已变更须显式标为未知或拒绝，禁止当作空值。
 
-Phase belongs to the Issue, independently of state/stateReason, readiness,
-acceptance targets and detailed promises, blocked-by relationships, `needs:`
-labels, and Project-owned priority, cycles and order. Project presentation
-attaches the same native Issue field rather than creating another Phase truth.
-Qualify exact native field and option identities; a display name alone is not
-authority. Configuration may reference those identities, but keeps no Phase
-value or history copy. Do not mirror Phase into labels or local execution state.
+Phase 归 Issue 所有，与 state/stateReason、就绪状态、验收目标和具体承诺、blocked-by 关系、`needs:` 标签及 Project 管理的优先级、周期和顺序各自独立。Project 展示同一原生 Issue 字段。读写前核实原生字段及选项的确切身份，显示名不足以认定权威。配置只可引用这些身份，禁止保存 Phase 值或历史副本，也禁止镜像到标签或本地执行状态。
 
-Phase grants no execution or resource authority, assignment, lock, automatic
-routing or closure, or acceptance proof. Auto and unknown Issue types remain
-read-only; do not bulk-classify Issues or backfill closed history.
+Phase 不授予执行权、资源权限、指派或锁，不触发自动路由或关闭，也不充当验收证明。Auto 和未知 Issue 类型保持只读，禁止批量分类或补填已关闭的历史。

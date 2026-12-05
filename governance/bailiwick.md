@@ -1,72 +1,90 @@
 # Bailiwick
 
-A bailiwick is the smallest unit in which an idea becomes a product. The domain, broadly, is the ideas and products formed while perishcode explores the limits of agent collaboration; narrowly, it is the repositories under the organization, their downstream artifacts, and the solutions built on them. A bailiwick is that sentence's unit: one explored question bound to one landed product.
+一个 Bailiwick 将一个被探索的能力边界问题绑定到一个落地产品，是 PerishLab 全域最小的权责原子。对内采用同构治理结构，权责与实现透明。对外以唯一 Charter 和唯一 Promise 构成黑盒。全域同一概念只有一个公开接口和一个权责方。严禁建立缺少单一能力问题的纯库或杂物聚合仓。
 
 ## Standing
 
-A bailiwick holds five conditions. Missing any one leaves a candidate, not a bailiwick.
+封域必须满足以下五项条件。缺任一项只可列为候选。
 
-| Condition | Meaning |
+| 条件 | 判据 |
 | --- | --- |
-| Explored question | Which capability boundary it probes, and who carried that cost before. Required; may be recorded as unknown with its reason. |
-| Landed product | Facades exist that state responsibility, core objects, invariants and the minimal routine flow. |
-| Native records | Decisions, progress and acceptance live only in its own records. |
-| Non-goals | It states what it does not do. A boundary is defined by exclusions. |
-| Exit condition | What ends it: split, handoff or retirement. Required; may be recorded as unknown with its reason. |
+| Explored question | 记录探索的能力边界及此前承担该成本的一方。此项必填，未知时记录 `unknown` 与原因。 |
+| Landed product | 已有可用门面，可查到权责、核心对象、不变量和最小常规流程。 |
+| Native records | 决策、进展与验收只记入本封域的原生记录。 |
+| Non-goals | 明确排除的职责，以此划定 Boundary。 |
+| Exit condition | 写明何时 Split、Fuse、交接或 Retire。此项必填，未知时记录 `unknown` 与原因。 |
 
 ## Facades
 
-A bailiwick has exactly one charter and one promise.
+每个封域有且仅有一个 Charter 和一个 Promise。
 
-| | Charter: `AGENTS.md` | Promise: `SKILL.md` |
+| 项目 | Charter（`AGENTS.md`） | Promise（`SKILL.md`） |
 | --- | --- | --- |
-| Reader | Whoever takes over the iteration | Whoever uses it |
-| Goal | Hand over without breaking it | Use it without friction |
-| Test question | What must I know so I do not break this? | What may I rely on? |
-| Contains | explored question, responsibility, core objects, invariants, non-goals, native record location, verification, exit condition | what it does for the user, entry, minimal routine flow, where to go next |
-| Excludes | install and invocation entries, versions, promises | non-goals, native record location, exit condition, verification |
+| 读者 | 接手迭代者 | 产品使用者 |
+| 目标 | 接手时守住现有契约 | 顺畅使用产品 |
+| 判问 | 接手时必须掌握哪些约束？ | 使用时可以依赖什么？ |
+| 必含 | 探索问题、权责、核心对象、不变量、Non-goals、原生记录位置、验证、退出条件 | 为使用者提供的能力、入口、最小常规流程、后续权威入口 |
+| 排除 | 安装与调用入口、版本、Promise | Non-goals、原生记录位置、退出条件、验证 |
 
-Responsibility and core objects are owned by the charter; the promise cites them and never restates them.
+权责与核心对象由 Charter 定义，Promise 只引用。若必须使用两套彼此独立的 Charter 和 Promise，便是两个封域。由 marker 绑定的 product Skill 随产品 Depot generation 交付，并安装为受管席位。仓库内缺少该文件无法证明 Promise 缺失。
 
-A bailiwick must be statable in one charter and one promise. If it needs two sets that do not cite each other, it is two bailiwicks.
+<a id="charter-skeleton"></a>
 
-A marker-bound product Skill is delivered through the product's Depot generation and installed as a managed seat; its absence from the repository proves nothing.
+### Charter 骨架
 
-### Charter skeleton
+受管仓库只允许根级唯一 `AGENTS.md`。Plumb 的 `document.*` 规则锁定以下标题及顺序，仓库拥有各段正文和子节。规则归属与铺开记录见 [PerishLab/plumb#831](https://github.com/PerishLab/plumb/issues/831) 和 [PerishLab/.github#237](https://github.com/PerishLab/.github/issues/237)。
 
-Governed-repository `AGENTS.md` files use one canonical Markdown skeleton. `Plumb` `document.*` rules under [PerishLab/plumb#831](https://github.com/PerishLab/plumb/issues/831) lock the presence and order of these headings; rollout is [PerishLab/.github#237](https://github.com/PerishLab/.github/issues/237). Prose and subsections inside each block remain owned by the bailiwick.
+H1 与七段 H2 均沿用单字骨架，对应 Standing 五项条件及 Charter 必含内容。
 
-The H1 and H2 headings are single words. They map one-to-one onto the five Standing conditions and the Charter `Contains` list.
+1. `# <Bailiwick>` 写封域名，附简短治理入口。
+2. `## Question` 写探索的能力边界及此前承担成本的一方。
+3. `## Responsibility` 写权责与核心对象。
+4. `## Invariants` 写行为、状态与保管的硬性不变量。
+5. `## Non-goals` 写划定 Boundary 的明确排除项。
+6. `## Authorities` 指向原生记录以及 CLI、OpenAPI、配置或源码等权威面。分阶段迁移可用 `### Gaps` 记录缺口。
+7. `## Verification` 写确定性本地检查和取证命令。
+8. `## Exit` 写 Split、Fuse、交接或 Retire 的条件，或写 `unknown` 及原因。
 
-1. `# <Bailiwick>` — title plus a short governance wayfinder preamble.
-2. `## Question` — explored capability boundary, and who carried the cost before.
-3. `## Responsibility` — owned responsibility and core objects.
-4. `## Invariants` — hard behavioral, state, and custody invariants.
-5. `## Non-goals` — explicit exclusions that define the boundary.
-6. `## Authorities` — native records, CLI/OpenAPI/config/source authority surfaces, and optional `### Gaps` for phased transitions.
-7. `## Verification` — deterministic local checks and proof commands.
-8. `## Exit` — split, handoff, or retirement condition, or `unknown` with its reason.
+<a id="unstructured-documents"></a>
+
+### 非结构化文档白名单
+
+受管封域只允许以下非结构化文档。纯业务案例数据仓适用例外。
+
+- 根级唯一 `AGENTS.md` 采用上述骨架。
+- Depot 中的 Promise 为单文件 `SKILL.md`，大小不超过 3072 B。
+- 可选根级唯一 `README.md`，以及根级符合合规要求的 `LICENSE` 和 `CREDITS.md`。
+- 复杂语言、协议或设计系统可用根级唯一 `DESIGN.md`，由 `AGENTS.md` 的 `## Authorities` 显式指认。该文件只写规格，禁写路线图或复述 Charter。
+
+禁止自由命名的 `ARCHITECTURE.md`、`docs/*.md`、`CLAUDE.md` 及子目录嵌套的 `AGENTS.md`。
 
 ## Boundary change
 
-A bailiwick carries no version of its own. The versions of what it ships belong to those artifacts, not to the boundary they were built under.
+封域本身没有版本。交付物的版本归各交付物所有。改变 Charter 或 Promise 所述权责、核心对象、Non-goals 或 Exit condition 的 Issue 必须声明 Boundary change。排版和拼写修正无需声明。
 
-A boundary change is a change to the charter's or promise's stated responsibility, core objects, non-goals or exit condition, declared by the Issue that makes it. Formatting and spelling corrections are not boundary changes.
+封闭主权域、`simplex.seal/v1` 机械印章和多席位并行迁移为窄接口的激进演化提供条件，允许卸下历史包袱。接口保持窄小与内部深模块优化同等重要。边界内应充分实现整洁封装、复用和性能优化。
+
+### 封域四态代谢
+
+- **Spawn** 在出现独立的能力边界问题、且满足 Standing 五项条件后立域。
+- **Split** 在概念熵超出上限时拆分，任一约束 `terms <= 20` 或 `V <= 96 + 2*N/5` 失守即触发。
+- **Fuse** 在同一概念出现两个主权方，或封域间高频锁步共变时聚合，收敛为唯一公开接口与权责方。
+- **Retire** 在能力已下沉为宿主权能或过渡期届满时退役。
 
 ## Gaps
 
-A gap found while advancing goes to an Issue. The charter states what is true now, never what is intended. An intention written as a statement is the drift this rule prevents.
+迭代中发现的缺口记入 Issue。Charter 只写当前已成立的事实，计划在原生记录中追踪。
 
 ## Authority surfaces
 
-The organization-wide division of authority is the single authority. A repository's local surface list is a view of it, naming only the surfaces that repository actually has; any surface it omits is still governed by the organization-wide division.
+全域权威分工是唯一法源。仓库的本地权威面清单只列实际存在的入口，未列出的权威面仍受全域分工约束。
 
-Repository-level bailiwick tool configuration convergence (`plumb.toml` as the single converged entry, external ecosystem and local runtime surfaces remaining outside convergence, and phased migration truth under `## Gaps`) is governed by [Bailiwick configuration and norms](../GOVERNANCE.md#bailiwick-configuration-and-norms).
+仓库级封域工具配置收敛以 `plumb.toml` 为唯一入口，外部生态与本地运行时配置留在收敛范围之外，分阶段迁移现状记在 `## Gaps`。细则见 [封域配置与规范](../GOVERNANCE.md#bailiwick-configuration-and-norms)。
 
 ## Words
 
-`bailiwick` names this unit; `封域` is its Chinese term. Neither is the closure of acceptance: that word belongs to the explicit closure judgment on a GitHub Issue and keeps it.
+`bailiwick` 的中文术语是「封域」。「结案」专指对 GitHub Issue 明确作出的验收结案裁决。
 
 ## Judging
 
-To decide whether something is a bailiwick, answer the five conditions from its charter alone, then check that the promise cites rather than restates. Record which condition is unknown and why; an unreadable answer is unknown, never a pass.
+判定封域时先仅凭 Charter 回答五项条件，再检查 Promise 是否引用权责而未复述。逐项记录未知项及原因，无法读取的答案一律判为未知。
