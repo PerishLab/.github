@@ -1,1111 +1,440 @@
-# Delivery governance
+<a id="delivery-governance"></a>
 
-PerishLab uses Issues as the durable ledger of bounded work, Projects as the
-authority for planning, and pull requests as the delivery projection of one
-bounded unit of work. An Issue owns the problem,
-outcome, acceptance, non-goals, decisions, progress, relationships, and
-completion of its work. A pull request owns the exact change and verification
-that it delivers. Product source and released records remain the authority for
-the behavior and distribution they prove. A Project owns candidate membership,
-priority, cycles, cycle assignments, within-cycle order, planning decisions and
-cycle review under the transition defined below.
+# 交付治理
 
-Concord provides the supported control surface for native Project planning and
-Issue-anchored execution. It coordinates local Members, Claims, Boundaries,
-private Artifacts, session activity, non-exclusive occupancy, and exact delivery
-preparation. GitHub retains native Issue and Project truth; Concord may project
-bounded current facts but does not keep a second planning or work ledger.
+PerishLab 以 Issue 为有界工作的持久账本，以 Project 为规划权威，以拉取请求为一个有界工作单元的交付投影。Issue 记载问题、结果、验收、Non-goals、决策、进展、关系及完成状态。拉取请求记载确切变更和验证。产品源码与发布记录各自证明实际行为与分发。Project 按下述过渡规则管理候选归属、优先级、周期、周期分配、周期内顺序、规划决策及周期复盘。
 
-## Issues
+Concord 提供原生 Project 规划及以 Issue 为锚的执行控制面，协调本地 Member、Claim、Boundary、私有 Artifact、会话活动、非独占占用及确切交付准备。GitHub 保有 Issue 和 Project 的原生事实。Concord 可投影有界的当前事实，禁止另存规划或工作账本。
 
-Every issue names one observable outcome. Use the organization issue type that
-matches the work:
+<a id="issues"></a>
 
-- **Feature** requests new or changed product behavior.
-- **Bug** describes behavior that contradicts an existing contract.
-- **Task** delivers a bounded operational or maintenance result without adding
-  a product behavior.
-- **Auto** records one registered deterministic repository-content maintenance
-  operation performed end to end by automation. People do not file their own
-  changes as Auto. Its contract is defined below.
+## Issue
 
-An issue states its outcome, acceptance conditions, and non-goals. A Feature
-also states the problem it addresses. A Bug states the observed behavior and
-the expected outcome. A Task states its exact scope.
+每个 Issue 指定一个可观察结果，并选用匹配的组织 Issue 类型。
 
-A Bug separates directly observed facts, inferred causes, and unresolved
-diagnosis. Name the existing contract and the exact consumer or execution
-context. An unsupported explanation is not an observed defect: reproduce or
-verify it before making that explanation the repair scope.
+- **Feature** 请求新增或改变产品行为。
+- **Bug** 描述违反现有契约的行为。
+- **Task** 交付有界的运维或维护结果，禁止借此增加产品行为。
+- **Auto** 记录自动化端到端完成的一项已注册确定性仓库内容维护。人工变更禁止使用 Auto，契约见下文。
 
-Acceptance names every condition required to close the issue, including
-evidence that can exist only after merge or stable distribution. A merged pull
-request is evidence for the conditions it proves, not a substitute for the
-remaining conditions.
+Issue 须写明结果、验收条件和 Non-goals。Feature 还须说明所解决的问题。Bug 须写明实测行为与预期结果。Task 须明确精确范围。
 
-Decisions and progress that affect the bounded outcome are recorded in the
-Issue body or timeline. Adjacent work becomes another Issue or sub-issue rather
-than an addition in a private ledger. Timeless product law belongs in judged
-source or organization policy, with its originating Issue and pull request as
-lineage.
+Bug 须区分直接观察、推断成因和未决诊断，指明既有契约及确切的消费者或执行上下文。推断必须经复现或验证，方可纳入修复范围。
 
-Issue is the default complete task a top-level agent can deliver and accept
-within roughly a week or less. This is a sizing guide, not a deadline or a
-closure rule. Start with the smallest useful outcome; as information becomes
-clear, split work, establish a Project for a larger goal, narrow it or stop.
-Retain the original research, promises and explicit disposition rather than
-silently expanding one Issue.
+验收须列出关闭 Issue 所需的全部条件，包括仅在合并或 stable 分发后才能获得的证据。拉取请求合并只证明其证据覆盖的条件，其余条件仍须满足。
 
-Large outcomes use parent and sub-issues. Each deliverable leaf remains
-independently closable. Exact ordering and blocking use GitHub's native issue
-dependencies; labels do not stand in for relationships.
+影响有界结果的决策和进展须记入 Issue 正文或时间线。相邻工作另建 Issue 或子 Issue，禁止增入私有账本。长期产品规则归经裁决的源码或组织政策，并保留起源 Issue 和拉取请求的谱系。
 
-Before closing an Issue, every acceptance checkbox is settled. When acceptance
-extends beyond the merging pull request, the Issue remains open until the
-authoritative evidence exists and a final comment records it. Historical closed
-Issues are not rewritten to satisfy a later protocol.
+Issue 的默认粒度是顶层 Agent 约一周以内能交付并验收的一项完整任务。此尺度仅用于划分范围。先选最小可用结果，随信息增补拆分、为更大目标建立 Project、收窄或停止。保留原始研究、承诺和明确处置，禁止悄然扩大单个 Issue。
+
+大结果使用父 Issue 和子 Issue。各交付叶节点须可独立关闭。确切顺序和阻塞使用 GitHub 原生 Issue 依赖，禁止用标签代替关系。
+
+关闭 Issue 前须逐项结清验收复选框。超出合并拉取请求的验收，须等待权威证据并以最终评论记录，期间 Issue 保持开启。禁止为后来协议改写已关闭的历史 Issue。
 
 ### Issue Phase
 
-Phase describes the kind of work that remains on an Issue. To interpret or
-update the native field, see the [Issue Phase contract](governance/phase.md).
+Phase 描述 Issue 剩余工作的类别。读取或更新原生字段遵循 [Issue Phase 契约](governance/phase.md)。
 
-## Project planning
+<a id="project-planning"></a>
 
-Project is an independent entrusted planning scope for a month-scale or
-longer goal, a bounded stage, or an ongoing operating domain such as
-infrastructure and maintenance. Time horizons guide granularity; they do not
-require a day/week/month hierarchy or automatic promotion. A bounded goal has
-completion and exit conditions; an ongoing domain reviews service outcomes,
-risks and maintenance burden through explicit stage goals.
+## Project 规划
 
-The first phase used private organization Project #1 as the single domain
-planning authority. Its cutover, C1/C2 choices and genuine C1 review remain
-history. Subsequent explicitly entrusted Projects may carry distinct long-term
-goals and share original Issues. Membership alone grants no competing
-planning authority, resource allocation or execution permission. Each Project
-records its goal, investment boundary and actual delegation in its native
-README and updates; broad provider credentials establish none of these.
+Project 是独立受托的规划范围，可承载月级或更长期的目标、有界阶段或基础设施与维护等持续运营领域。时间尺度用于指导粒度，无需日、周、月层级或自动升级。有界目标明确完成与退出条件，持续运营领域通过显式阶段目标复盘服务结果、风险和维护负担。
 
-### Goals, contributions and shared work
+首阶段以私有组织 Project #1 为全域唯一规划权威。保留其切换、C1/C2 决策和真实 C1 复盘。后续显式受托的 Project 可以各自承载长期目标并共享原始 Issue。仅有成员关系不授予竞争性的规划权、资源分配权或执行权。各 Project 须在原生 README 与更新中记录目标、投入边界和实际委托。提供方凭据的权限不构成这些委托。
 
-Each Project connects its desired outcomes and current evidence to its core
-gaps, stage results and selected near-term Issues. Record an unassigned gap
-explicitly rather than assuming every gap already has an Issue. A shared Issue
-may contribute differently to several Projects; local contribution and stage
-fields describe that relationship. Issue type, Phase, scope, dependencies and
-acceptance retain one native Issue truth. Project-local values must not mirror
-or redefine those facts.
+<a id="goals-contributions-and-shared-work"></a>
 
-Local priorities, cycles and order may differ. Different values are not by
-themselves a conflict. When shared work creates incompatible scope, resource
-or delivery expectations, the entrusted planner records one reasoned
-resolution within the agreed boundaries, or returns an actual out-of-bound
-choice to the user. No implicit global ranking, priority synchronization,
-automatic carryover or cross-Project transaction is assumed. Count shared
-work once by stable Issue identity while evaluating each Project's benefit
-separately.
+### 目标、贡献与共享工作
 
-An infrastructure delivery establishes the capability its evidence proves;
-each consuming Project separately verifies its promised adoption and outcome.
-Project reviews distinguish actual gap reduction from source completion,
-release, installation and final operational or user results. Decisions and
-reviews cite their Issue and native planning evidence. Issue counts,
-delegation success and agent activity alone prove no user benefit; review,
-restart, correction and management costs also matter.
+各 Project 将目标结果和当前证据与核心缺口、阶段成果和近期选定 Issue 关联。缺口尚无 Issue 时须显式记录。一项共享 Issue 可对多个 Project 作出不同贡献，由局部贡献字段与阶段字段描述。Issue 类型、Phase、范围、依赖和验收仍只有一份原生事实，禁止用 Project 局部值镜像或重定义。
 
-Coverage reports name their repository/Project scope, observation interval,
-pagination and unknowns. Pool absence is an observation, not a command to add
-every Issue. No current cycle, no eligible candidate and unreadable planning
-are different results; none proves that the domain has no work. Reconcile
-stale entry prose against current native facts through explicit reviewed
-changes, preserving history. A single snapshot establishes no progress trend.
+局部优先级、周期及顺序可有差异。当共享工作造成范围、资源或交付预期不相容时，受托规划者须在约定边界内记录一个有依据的处理决定，超界选择交还用户。禁止假定全局排序、优先级同步、自动结转或跨 Project 事务。按稳定 Issue 身份对共享工作去重，各 Project 分别评估受益。
 
-The already established single-Project operations remain the supported write
-boundary until each extension is qualified through its containing stable and
-actual installed consumption. Use gh or the native web interface for actions
-outside Concord's qualified capabilities, with explicit intent and readback;
-never use them to replay a Concord write with an unknown outcome or bypass an
-identity, freshness or permission refusal. Product qualification does not
-remove gh's separate role as credential and provider transport.
+基础设施交付确立证据所证明的能力，采用它的各 Project 须另行验证所承诺的采用和结果。复盘分别核对实际缺口缩减、源码完成、发布、安装及最终运营或用户结果。决策及复盘须引用 Issue 和原生规划证据。Issue 数量、委托成功和 Agent 活动本身不足以证明用户收益，还须计入复核、重启、纠偏和管理成本。
 
-The user sets the goal and investment boundary. The entrusted planning agent
-may maintain candidates, priority, cycle assignments and order inside that
-scope without asking for each routine adjustment. Changing the goal or
-exceeding the entrusted boundary returns for a decision. A provider token's
-permissions describe available API access, not the scope of that delegation.
-Qualify the actual Project and each affected object before a write; a name
-match or Project membership is not authority over unrelated objects.
+覆盖报告须列明仓库与 Project 范围、观察区间、分页及未知项。候选池未收录某 Issue 只是一项观察。当前无周期、无合格候选、规划不可读是不同结果，均不足以判定全域无工作。入口文字陈旧时，依据当前原生事实作显式审查变更并保留历史。单一快照不足以建立进展趋势。
 
-Project planning remains distinct from product execution. Selection, priority
-and cycle membership neither authorize source or provider operations nor
-settle technical prerequisites, quality checks or acceptance. Issue owners
-maintain native parent/sub-issue and blocked-by relationships; Project consumes
-those facts. Reordering a view does not create or remove a dependency.
+在扩展功能随包含它的 stable 发布、完成实际安装消费并通过鉴定前，既有单 Project 操作仍是支持的写入边界。超出 Concord 已鉴定能力的操作可使用 gh 或原生网页，须有显式意图并回读。禁止以此重放结果未知的 Concord 写入，或绕过身份、新鲜度、权限拒绝。gh 保留凭据与提供方传输的独立职责。
 
-### Planning truth
+用户设定目标和投入边界。受托规划 Agent 可在界内维护候选、优先级、周期分配和顺序，无需逐项请示。改变目标或超出委托边界须交还决策。提供方 token 仅表明可用 API 权限。写入前核实实际 Project 与每个受影响对象，仅名称相同或列入 Project 不授予对无关对象的权威。
 
-Formal planning uses Project-owned fields and native item order:
+Project 规划与产品执行相互独立。入选、优先级和周期归属既不授权源码或提供方操作，也不结清技术前置条件、质量检查或验收。Issue 所有者维护原生父子与 blocked-by 关系，Project 消费这些事实。调整视图顺序不改变依赖。
 
-- Priority is Project-local: Urgent, High, Medium or Low. It expresses relative
-  importance, not progress, execution readiness or permission.
-- A native Iteration identifies a cycle and its exact interval. Assignment
-  expresses a planning choice, not an Issue deadline or completion claim.
-- Native item order expresses the specific order within a cycle. Priority,
-  cycle assignment and order remain separate decisions; views consume them.
+<a id="planning-truth"></a>
 
-Keep unreviewed priority and unassigned cycles explicit. Adding a candidate
-does not commit work or require an invented estimate or date. Inventory current
-domain repositories and all open ordinary Issues before claiming coverage.
-Unreadable repositories, provider failure and truncated reads are unknown
-coverage, never absence. Preserve existing pilot history without backfilling
-all closed Issues. Auto Issues remain separately visible read-only observations
-and do not enter ordinary priority or cycle mutation.
+### 规划事实
 
-The Project's native description and updates retain planning choices,
-adjustment reasons and cycle review. Issue bodies and timelines retain decisions
-about their own bounded work, technical relationships, progress and acceptance.
-An Issue may deliver or review planning capability without becoming another
-candidate list or cycle ledger. Concord's local estate does not store a planning
-replica. Human edits in GitHub remain native facts and must be read again before
-Concord applies a change based on earlier observations.
+正式规划以 Project 自有字段和原生条目顺序为准。
 
-### Cold start and cutover
+- 优先级是 Project 局部的 Urgent、High、Medium 或 Low，仅表达相对重要性。进展、执行就绪和权限各有其独立依据。
+- 原生 Iteration 确定周期及其确切区间。周期分配只表达规划选择，不设 Issue 截止日期或声称完成。
+- 原生条目顺序表达周期内的具体次序。优先级、周期分配和顺序各自独立，供视图读取。
 
-The existing Issue execution and delivery mechanism bootstraps Concord's Project
-capability. Source delivery, a containing stable with complete distribution and
-actual installed capability are separate evidence. A document or source merge
-does not activate the formal planning authority.
+显式保留尚未审定的优先级和未分配的周期。加入候选不构成工作承诺，无需编造估算或日期。声称覆盖前，须盘点当前全域仓库及全部开启的普通 Issue。仓库不可读、提供方故障和截断读取均为覆盖未知。保留既有试点历史，禁止批量补录已关闭 Issue。Auto Issue 单独作为只读观察展示，不进入普通优先级或周期修改。
 
-The containing stable installed Concord qualifies and migrates existing
-Project #1. Bind its identity, private visibility, field ownership, current
-values, candidates, views and automatic behavior; preserve actual history and
-peer changes. The pilot's attached organization Issue Priority and mixed
-Planning field are bootstrap input, not the formal priority/cycle model.
-Record exact cutover and independent native readback on the Project.
+Project 原生描述与更新保留规划决策、调整原因和周期复盘。Issue 正文与时间线保留本工作范围内的决策、技术关系、进展和验收。交付或评审规划能力的 Issue 不另设候选表或周期账本。Concord 本地不存规划副本。人工 GitHub 编辑仍是原生事实，Concord 根据早先观察写入前必须重读。
 
-After cutover, Project-local priority, native cycles and item order are the
-sole planning truth. Stop consuming or writing legacy Issue Priority for
-planning; do not synchronize it back from Project. Clear only exact
-pilot-written legacy values proved not to have been changed by others, with
-lineage preserved. Keep the organization field itself. Foreign or unknown
-changes require explicit resolution rather than blind clearing. Do not import
-the old report's priorities or Next selection as approved current commitments.
+<a id="cold-start-and-cutover"></a>
 
-Automatic Project behavior must be explicitly qualified against this scope.
-It must not silently close Issues, import unselected descendants, mark merge
-as acceptance, or widen a candidate selection. Pure remote Project operations
-do not require a product Member, worktree or healthy unrelated Integration;
-they do not repair or bypass Issue execution state.
+### 冷启动与切换
 
-### First cycle and review
+用既有 Issue 执行和交付机制启动 Concord 的 Project 能力。源码交付、包含变更且完成分发的 stable、实际安装后的能力各需单独取证。文档或源码合并不激活正式规划权威。
 
-The first formal cycle begins on the actual activation date in Asia/Shanghai
-and spans seven calendar days. Record the native Iteration identity, exact
-start/end and actual activation time at cutover; do not fabricate dates before
-activation. Its goal is to review domain candidates, make explicit tradeoffs,
-select a small current investment set and adjust from real facts.
+安装包含该能力的 stable Concord 后，鉴定并迁移既有 Project #1。绑定身份、私有可见性、字段归属、当前值、候选、视图及自动行为，保留实际历史及他人变更。试点所附组织 Issue Priority 和混合 Planning 字段仅为启动输入。须在 Project 中记录确切切换和独立原生回读。
 
-The entrusted agent maintains the Project within the agreed boundary. Another
-execution context must be able to reconstruct and consume the current
-selection and reasons from GitHub without a private planning manifest or
-additional product authority. Review the actual interval after it ends,
-recording choices, observed effects, limitations, remaining work and explicit
-next-cycle decisions. No automatic carryover or accelerated review substitutes
-for that first genuine cycle.
+切换后，Project 局部优先级、原生周期与条目顺序是唯一规划事实。停止为规划读写旧 Issue Priority，禁止从 Project 回写同步。只清除能证明未被他人改动、由试点写入的确切旧值，保留谱系和组织字段本身。外来或未知变更须显式处置，禁止盲清。禁止将旧报告的优先级或 Next 选择导入为已批准承诺。
 
-The product capability may settle its own release/installed acceptance after
-qualified migration, activation and a real planning adjustment. The separate
-cycle-review Task and domain milestone remain open until the genuine interval
-and their detailed review conditions are settled. Selected product Issues keep
-their own obligations; a cycle ending does not close them.
+Project 自动行为须按此范围显式鉴定。禁止静默关闭 Issue、引入未选择的后代、把合并标作验收或扩大候选选择。纯远端 Project 操作无需产品 Member、工作树或健康的无关 Integration，也不得修复或绕过 Issue 执行状态。
 
-## Issue quality checks
+<a id="first-cycle-and-review"></a>
 
-An Issue that fails a quality check carries a label in the `needs:`
-namespace, named for what it needs: `needs:<check>`. While any such label is
-present, the Issue cannot be worked: Concord refuses to start a Member on it or
-to deliver it, and names the labels. Resolving the check and removing the label
-is the only way back; the label records the finding, and removing it is the
-explicit affirmation that the finding was answered. Only the operated Issue's
-own labels count, never a parent's. Labels outside the namespace carry no such
-effect.
+### 首周期与复盘
 
-Concord knows only this label contract. Which checks exist, when a label is
-applied and who applies it are organization policy, recorded here. The checks
-are a closed set:
+首个正式周期按 Asia/Shanghai 的实际激活日期开始，持续七个日历日。在切换时记入原生 Iteration 身份、确切起止日及实际激活时间，禁止提前编造日期。首周期审视全域候选、明确取舍、选出少量当前投入并按实际事实调整。
 
-- `needs:revalidation`: the Issue's Member has existed for 7 days without
-  landing. Re-affirm that the outcome is still wanted and correctly bounded,
-  then remove the label; that renewal lasts until 14 days after the Member
-  started. Past 14 days the Issue is closed. Either a new Issue with a rewritten
-  body supersedes it, or the work is dropped; in both cases its branch is
-  deleted.
+受托 Agent 在约定边界内维护 Project。另一执行上下文须能仅用 GitHub 重建并消费当前选择及理由，无需私有规划清单或额外产品权限。实际区间结束后复盘，记录选择、观察到的效果、局限、剩余工作与下周期明确决定。禁止以自动结转或提前复盘代替真实首周期。
 
-Applying labels belongs to organization patrol, which is designed separately.
-A human may apply or resolve any check by hand with the same effect.
+完成鉴定迁移、激活和一次真实规划调整后，产品能力可结清自身发布和安装验收。独立的周期复盘 Task 和全域里程碑须等待真实周期结束及各自详细审查条件结清。入选的产品 Issue 保有各自义务，周期结束不会关闭它们。
 
-Auto bodies are accepted in the shape defined below; they do not require a
-human issue form or Concord acceptance declaration. Auto has no Member, so
-the Member-age `needs:revalidation` check does not apply. An Auto issue's own
-`needs:` labels still stop execution and delivery until the finding is resolved
-and the label removed; automation does not clear them to continue.
+<a id="issue-quality-checks"></a>
 
-## Automated maintenance
+## Issue 质量检查
 
-Auto reduces friction through deterministic work: perform the registered
-operation without step-by-step approvals, make no issue or pull request when
-there is no change, and reuse existing issue, pull-request and progress state
-after interruption. Best effort stays within the operation and its registered
-paths. Retry recoverable transient failures only within finite retry and time
-bounds. Stop promptly on permission refusal, a failed Guard, an out-of-scope
-change or required human judgment. Never bypass a gate, widen scope or retry
-indefinitely to force completion.
+质量检查未通过时，Issue 使用 `needs:` 命名空间下对应的 `needs:<check>` 标签。任一此类标签存在时，禁止执行该 Issue。Concord 拒绝启动 Member 或交付并指出标签。只有解决检查项并移除标签才能恢复，标签记录发现，移除是对发现已解决的显式确认。只认所操作 Issue 自身的标签，父 Issue 和其他命名空间的标签不产生该效果。
 
-Only repository-content maintenance qualifies. Releases, rulesets and
-organization settings have external side effects and remain human work under
-ordinary issues. A person may diagnose or repair a blocker and rerun the
-operation. Business-source repairs require an ordinary issue; they do not
-become edits in the Auto operation.
+Concord 只识别标签契约，检查项、施加时间及责任方由本政策规定。检查项为闭集。
 
-Each operation is registered here with its name, allowed paths and released
-command. The first registered operation is:
+- `needs:revalidation` 在 Member 已存在 7 天且工作尚未落地时适用。重新确认结果仍有需要且范围恰当，再移除标签。续期截至 Member 启动后第 14 天。超过 14 天须关闭 Issue，由重写正文的新 Issue 取代，或放弃工作。两种情况均须删除原分支。
 
-| Operation | Allowed paths | Released command | Result |
+组织巡检负责施加标签，其设计另定。人工可施加或解决任一检查项，效果相同。
+
+Auto 正文采用下述格式，无需人工 Issue 表单或 Concord 验收声明。Auto 没有 Member，因此不适用按 Member 年龄计算的 `needs:revalidation`。其自身的 `needs:` 标签仍拦截执行及交付，须先解决发现再移除标签，自动化不得清标签继续运行。
+
+<a id="automated-maintenance"></a>
+
+## 自动维护
+
+Auto 按注册运行确定性操作，无需逐步审批，无变化时不建 Issue 或拉取请求，中断后复用已有 Issue、拉取请求和进展状态。尽力处理只限注册操作和路径。瞬时可恢复故障只在有限次数与时限内重试。遇权限拒绝、Guard 失败、范围外变更或必须人工判断时立即停止。禁止绕过门禁、扩大范围或无限重试。
+
+Auto 仅用于仓库内容维护。发布、ruleset 和组织设置涉及外部副作用，仍由人工通过普通 Issue 处理。人工可诊断或修复阻塞后重跑。业务源码修复必须通过普通 Issue，禁止混入 Auto。
+
+每个操作须在此注册名称、允许路径及已发布命令。首个注册项如下。
+
+| 操作 | 允许路径 | 已发布命令 | 结果 |
 | --- | --- | --- | --- |
-| `follow` | Dependency manifests (`Cargo.toml`, `package.json`) and lockfiles (`Cargo.lock`, `pnpm-lock.yaml`) at the repository root or in its packages; root `plumb.toml` solely for the mechanical identity migration below | `plumb follow` | Set requirements on crates from the `perish` registry and `@perishlab` npm packages to `0`, and resolve them to their latest stable. |
+| `follow` | 仓库根级或包中的依赖清单（`Cargo.toml`、`package.json`）和锁文件（`Cargo.lock`、`pnpm-lock.yaml`）；仅为下述机械身份迁移可改根级 `plumb.toml` | `plumb follow` | 将 `perish` registry 的 crate 和 `@perishlab` npm 包的依赖要求改为 `0`，解析到各自的最新 stable。 |
 
-Follow may also move the existing `[release] product` value to `[identity] ns`
-in root `plumb.toml`. If `ns` already exists, it must have the same value.
-The product value and all unrelated configuration are preserved. Conflicting
-identities, other configuration edits and business-source changes refuse.
-This mechanical migration belongs to the registered candidate and passes the
-ordinary required organization Guard.
+Follow 还可将根级 `plumb.toml` 中原有的 `[release] product` 移至 `[identity] ns`。已有 `ns` 时值必须相同。保留产品值及全部无关配置。遇身份冲突、其他配置修改或业务源码变更须拒绝。机械迁移纳入已注册候选并通过普通必需的组织 Guard。
 
-`plumb lift` performs the deterministic repository edit within `follow`.
-Third-party dependencies remain governed by Plumb's lockfile norms; this
-registration authorizes no unrelated dependency upgrade or source repair.
+`plumb lift` 在 `follow` 内执行确定性仓库编辑。第三方依赖仍遵循 Plumb 锁文件规范，禁止借本注册升级无关依赖或修复源码。
 
-An Auto issue's body contains these fields:
+Auto Issue 正文含以下字段。
 
-- **Operation:** the registered name, initially `follow`.
-- **Target:** the exact repository the operation maintains.
-- **Change:** the required result and allowed paths, with the actual bounded
-  delta reflected in the associated pull request.
-- **Acceptance:** that a bounded change is merged through the required
-  organization Guard, with the merge commit and successful Guard run recorded;
-  or that an existing failed preflight settles the qualified no-op below, with
-  its current main, latest-stable resolution and absence of a delivered delta
-  recorded explicitly.
-- **Non-goals:** changes outside the registration, including business-source
-  repair, third-party upgrades, releases and organization settings.
+- **Operation** 为已注册名称，初始为 `follow`。
+- **Target** 为维护的确切仓库。
+- **Change** 写所需结果及允许路径，关联拉取请求反映实际有界变更。
+- **Acceptance** 记录有界变更通过必需的组织 Guard 并合并，以及合并提交和成功的 Guard 运行。若已有失败的预检按下述条件结清为 no-op，则显式记录当前 main、最新 stable 解析结果及无交付变更。
+- **Non-goals** 排除注册外变更，包括业务源码修复、第三方升级、发布及组织设置。
 
-Plumb owns finding or creating the Auto issue, applying the operation on
-`auto/<number>`, verification, landing with merge readback, recovery and
-closure. Repeated execution completes remaining work without duplicating an
-issue or pull request. Every Auto change passes the required organization
-Guard. Its pull request uses a non-closing reference so that Plumb can record
-the read-back merge commit and the Guard run for the delivered change before
-closing the issue. The final comment settles the body's acceptance conditions
-and links that evidence. Auto uses this operation contract instead of
-Concord's acceptance labels, declarations and manual closure protocol.
+Plumb 负责查找或创建 Auto Issue，在 `auto/<number>` 上应用操作、验证、落地并回读合并、恢复及关闭。重跑只完成剩余工作，禁止重复建 Issue 或拉取请求。每项 Auto 变更均须通过必需的组织 Guard。拉取请求须使用非关闭引用，以便 Plumb 在关闭前记录回读的合并提交及对应 Guard 运行。最终评论结清正文验收条件并链接证据。Auto 遵循本操作契约，禁用 Concord 的验收标签、声明和人工结案流程。
 
-A fresh no-op creates no issue or pull. A previously failed Auto may instead
-settle a qualified no-op when fresh latest-stable resolution produces no
-registered delta against unchanged current main and no associated pull exists.
-Any retained Auto ref must have writer-qualified publication intent proving it
-was empty against its original base; retire only that owned empty ref by exact
-identity and read back its absence before closure. Unknown, foreign, nonempty,
-unmerged or concurrently moved progress refuses. The completion records the
-repository, current main, exact resolution and ref readback, and states that no
-dependency change, pull, merge or Guard was produced. It never invents delivery
-evidence or exempts a real change from the required Guard. Plumb owns this
-completion and any migration of the active Auto body's acceptance fields;
-operators do not edit or close Auto to settle it.
+首次 no-op 不创建 Issue 或拉取请求。曾失败的 Auto 可按有资格的 no-op 结清，条件是重新解析最新 stable，相对于未变的当前 main 无注册范围内变更，且没有关联拉取请求。保留的 Auto ref 必须有经写方核实的发布意图，证明相对原始基线为空。仅按确切身份注销此自有空 ref，关闭前回读其已不存在。未知、外来、非空、未合并或已并发移动的进展均须拒绝。结清记录仓库、当前 main、确切解析结果和 ref 回读，并明示未产生依赖变更、拉取请求、合并或 Guard。禁止编造交付证据或免除真实变更的必需 Guard。Plumb 独占此结清及活动 Auto 正文验收字段的迁移，操作员不得编辑或关闭它来结清。
 
-A failure leaves the issue open with the existing pull request and concrete
-failure evidence naming the stopped step and blocker. If no pull request could
-be created, record that fact rather than claiming one exists. The open issue
-is the signal to a person. Resuming does not require a scheduled backstop.
+失败时保持 Issue 开启，保留已有拉取请求并记录停止步骤及具体阻塞。未能创建拉取请求时据实记录。开启的 Issue 即为人工介入信号，恢复无需定时兜底。
 
-Wharf triggers the released operation when a governed repository's `main`
-moves, authenticated as a GitHub App so that its pull requests trigger Guard.
-An Auto merge may trigger another run; a current repository is a no-op.
-There is no scheduled backstop or RC gate. App registration and installation
-are human operations, outside Auto.
+受管仓库 `main` 移动时，Wharf 以 GitHub App 身份触发已发布操作，使其拉取请求能触发 Guard。Auto 合并可触发再次运行，仓库已是最新时结果为 no-op。禁止设定时兜底或 RC 门禁。App 注册与安装由人工处理，处于 Auto 范围之外。
 
-Concord displays Auto issues read-only as automation-held, including operation
-and state. It refuses attachment and Member creation. Auto branches and pull
-requests are not occupancy conflicts or audit faults for unrelated Members.
-An overlapping human Claim remains visible as a non-exclusive observation.
+Concord 将 Auto Issue 连同操作及状态展示为自动化持有的只读对象，拒绝附加及创建 Member。Auto 分支和拉取请求不构成无关 Member 的占用冲突或审计故障。重叠的人工 Claim 仍作为非独占观察可见。
 
-## Declared acceptance and comment closure
+<a id="declared-acceptance-and-comment-closure"></a>
 
-This section governs ordinary issues. Auto uses the registered operation and
-evidence-based closure contract above.
+## 验收声明与评论结案
 
-The first acceptance targets are `acceptance:source` and
-`acceptance:release`. An Issue adopted when work resumes (see below) has
-exactly one of these labels; an unadopted Issue has none.
-The label declares the promised endpoint; it is not progress, readiness,
-identity, or permission. Keep it after completion. Native relationships still
-own hierarchy and blocking. Consumer or deployment targets are not introduced
-in this phase.
+本节适用于普通 Issue。Auto 按上文注册操作与证据结案契约执行。
 
-- **source** promises the repository result: the bounded change is merged and
-  the applicable checks, documentation and other source acceptance are
-  settled. It makes no claim that an installed consumer has the capability.
-- **release** includes the source result and a containing stable marker whose
-  Wharf distribution record is complete. Record how that exact marker includes
-  the change. When acceptance names an installed consumer, identify its
-  artifact/version and directly verify the promised behavior there. A newer
-  version number or a release URL alone proves neither inclusion nor usability.
+首批验收目标为 `acceptance:source` 和 `acceptance:release`。恢复工作时按下文纳管的 Issue 有且仅有一个此类标签，未纳管的 Issue 不设该标签。标签只声明承诺的终点，完成后保留。进展、就绪、身份和权限仍各有其独立依据。层级和阻塞仍归原生关系，此阶段不引入消费者或部署目标。
 
-The target does not replace the Issue's detailed acceptance conditions. State
-the consumption endpoint, required evidence, and obligations remaining after
-merge in existing Outcome, Scope, Acceptance, or Evidence fields. For example,
-a new CLI command can be merged after the current stable tag: source delivery
-is then true, but that installed stable still lacks the command. Verify its
-release ancestry and help/behavior before diagnosing a manager defect.
+- **source** 承诺仓库结果，即有界变更已合并，适用的检查、文档及其他源码验收已结清。消费者安装后的能力须另行证明。
+- **release** 还须有包含该变更的确切 stable marker，且 Wharf 分发记录完整。记录此 marker 如何包含变更。若验收指定已安装的消费者，须辨明其产物与版本，并在那里直接验证承诺行为。更新的版本号或发布 URL 单独不足以证明包含关系或可用性。
 
-Choose the target for the repository result the Issue owns. Native release
-evaluation reads that Issue repository's release authority and one exact stable
-distribution under it. A parent does not acquire its children's authorities;
-joining several product markers or distribution URLs is not a release proof.
-This repository is the domain-wide charter: cross-product parent Issues live
-here, and the result they own is the coordination result below.
+Issue 的详细验收条件仍须逐项满足。在既有 Outcome、Scope、Acceptance 或 Evidence 字段写清消费终点、必需证据及合并后尚存义务。例如，新 CLI 命令可在当前 stable tag 后才合并，源码交付已成立而已安装 stable 尚无此命令。诊断管理工具故障前，先验证发布祖先关系及 help 或实际行为。
 
-| Issue result | Target and evidence |
+按 Issue 自己承诺的仓库结果择定目标。原生 release 验收读取该 Issue 所在仓库的发布权威及该权威下一次确切 stable 分发。父 Issue 不继承子 Issue 的发布权威，汇集多个产品 marker 或分发 URL 不能证明 release。本仓库承载全域 Charter，跨产品父 Issue 在此记录其协调结果。
+
+| Issue 结果 | 目标和证据 |
 | --- | --- |
-| A product source change | `source`, with its applicable checks, source delivery and documentation. |
-| A product capability promised on stable or an installed consumer | `release`, with its own containing exact stable, complete distribution, reviewed inclusion and any promised consumer verification. |
-| Research or maintenance in a repository without a product release | `source`, with the bounded result and detailed evidence the Issue promises. Do not add a product release solely to close the Issue. |
-| A parent coordinating several products | `source` for the coordination result, with each required leaf's own source, release and consumer obligations reviewed and recorded separately. |
+| 产品源码变更 | `source`，包含适用检查、源码交付及文档。 |
+| 承诺在 stable 或已安装消费者上具备的产品能力 | `release`，包含自身确切的包含性 stable、完整分发、经审查的包含关系及所承诺的消费者验证。 |
+| 无产品发布仓库的研究或维护 | `source`，提供 Issue 承诺的有界结果与详细证据。禁止仅为关闭 Issue 而添加产品发布。 |
+| 协调多个产品的父 Issue | 协调结果选 `source`，各必需叶节点的源码、发布及消费义务分别审查并记录。 |
 
-A source parent still owes every detailed condition it declares. It cannot
-replace an unfinished leaf's stable or installed verification with a source
-label, a merge or a collection of URLs. Its final manual review names each
-required leaf and the exact evidence that satisfies it. Required deliverables
-remain native sub-issues and must settle before parent closure. Independent
-follow-up research or implementation outside the parent's declared outcome
-keeps its own open Issue and a public reference. Explain any relationship
-correction in the timeline; do not remove required work to make closure pass.
+source 父 Issue 仍须满足每项详细承诺。禁止用 source 标签、合并或一组 URL 代替未完成叶节点的 stable 或安装验证。最终人工审查须逐一列出必需叶节点及其确切验收证据。必需交付物保持原生子 Issue，且须先于父 Issue 结清。超出父 Issue 承诺范围的独立后续研究或实现另设开启的 Issue 及公开引用。关系纠正须在时间线说明，禁止删掉必需工作来通过结案。
 
-A product that will introduce its release authority may declare `release`
-before that source change lands, retaining the authority and distribution as
-remaining obligations. Current absence is not proof that the promise can never
-be met, and an unreadable provider is unknown rather than absent. A repository
-with no product release, such as this governance repository, instead chooses
-the bounded source result. Correct a mistaken target through an explicit
-amendment, preserving all detailed source, stable and consumer promises that
-remain required and invalidating the prior closure. These examples introduce
-no target, automatic lifecycle or substitute for the leaf's release evidence.
+将引入发布权威的产品可在源码变更落地前声明 `release`，保留权威和分发为剩余义务。当前缺失不足以证明承诺不可达，提供方不可读为未知。无产品发布的仓库（如本治理仓库）选择有界源码结果。目标选错须显式修订，保留仍需满足的源码、stable 和消费者承诺，并使旧结案失效。这些用法不新增目标或自动生命周期，叶节点仍须提供其自身发布证据。
 
-Concord is the operational writer for this label family and its declarations.
-Permission hardening is a separate concern; label history is observable, but
-does not by itself prove a valid declaration or closure. Preserve unrelated
-labels. Adopt an existing Issue when active work resumes, not through batch
-labeling or rewriting closed history.
+Concord 是此标签族及声明的运行写入方。权限加固另行治理。标签历史可观察，但不足以证明有效声明或结案。保留无关标签。仅在实际恢复工作时纳管既有 Issue，禁止批量贴签或重写已关闭历史。
 
-Declarations, amendments and closure judgments live in GitHub Issue comments.
-Reuse Concord's existing automatic session association; its execution fields
-are environment observations, not authenticated identity or authority. There
-is no second acceptance ledger. The Concord implementation owns the exact
-versioned marker grammar. It must identify the comment purpose, target,
-declaration reference, judgment and evidence references, with prose explaining
-the result. A declaration identifies itself by its provider comment identity;
-amendments and closure comments point to the declaration they evaluate.
+声明、修订和结案裁决归 GitHub Issue 评论。复用 Concord 既有自动会话关联，其执行字段仅是环境观察，不能验证身份或授权。禁止另建验收账本。Concord 实现拥有确切的版本化 marker 语法，须标明评论用途、目标、声明引用、裁决、证据引用，并以正文解释结果。声明以提供方评论身份标识自身，修订和结案评论须指向所评估的声明。
 
-The manual closure flow is:
+人工结案流程如下。
 
-1. Declare the target and concrete promise through Concord, retaining one
-   current declaration and the matching label.
-2. Record progress as evidence arrives without treating merge, a label or a
-   green check as completion of remaining acceptance.
-3. Amend a changed promise explicitly: reference its predecessor and explain
-   the reason. An amendment supersedes that declaration and invalidates closure
-   against it. Reopened acceptance or material expansion requires a fresh
-   review even when the label is unchanged.
-4. Review every current acceptance condition. Publish a closure judgment
-   referencing the current declaration, exact source/release/consumer evidence,
-   remaining conditions, and the strength of verification. Manual review is
-   valid in this phase when named as manual review; do not present it as an
-   automated proof.
-5. Close the Issue manually only when every condition is settled and the
-   current successful closure comment is present. Leave unmet or unknown
-   acceptance open. Automatic close/reopen is outside this phase.
+1. 通过 Concord 声明目标及具体承诺，保留唯一当前声明和匹配标签。
+2. 随证据取得记录进展。合并、标签或绿灯只证明各自覆盖的事实。
+3. 承诺变化须显式修订，引用前一声明并解释原因。新声明取代旧声明，使针对旧声明的结案失效。重开验收或实质扩围须重新审查，即使标签未变。
+4. 审查每项当前验收条件。发布结案裁决，引用当前声明和确切的源码、发布、消费者证据，记明剩余条件与验证强度。此阶段接受明确标识的人工审查，禁止冒称自动证明。
+5. 仅在每项条件都已结清且已有当前有效的成功结案评论时，才可手工关闭 Issue。未满足或未知时保持开启。本阶段不支持自动关闭或重开。
 
-Label and comment writes are not a provider transaction. If one write succeeds
-and another fails, inspect the actual timeline, labels and comment identities
-before completing or correcting the operation; never blindly repeat it.
-Conflicting targets, a missing or stale declaration/closure, unsupported marker
-versions, provider failure or truncated reads are not successful closure.
-Report unmet facts separately from unknown facts.
+标签和评论写入不构成提供方事务。一项成功、另一项失败时，先检查实际时间线、标签和评论身份，再补做或纠正。严禁盲目重放。目标冲突、声明或结案缺失或过时、marker 版本不受支持、提供方故障或读取截断均无法成功结案。分别报告未满足与未知的事实。
 
-## Concord execution
+<a id="concord-execution"></a>
 
-Ordinary work begins with an existing typed Issue. Concord may attach local execution
-to its stable provider identity, but that attachment introduces no Goal, Focus,
-Next, Question, Addition, Phase, dependency, active/retired state, or copied
-forge timeline.
+## Concord 执行
 
-This forbids local attachment state and copied history, not the native GitHub
-[Issue Phase field](governance/phase.md). Observing or explicitly updating that qualified field
-does not add Phase truth to the local estate.
+普通工作从已有类型的 Issue 开始。Concord 可将本地执行附加到其稳定提供方身份，但禁止在附加对象引入 Goal、Focus、Next、Question、Addition、Phase、依赖、活动或退役状态，或复制平台时间线。
 
-Issue and pull-request observations are external facts. They do not silently
-authorize, release or remove local execution resources. Provider unavailability
-is not evidence of absence.
+可观察或显式更新已核实的 GitHub 原生 [Issue Phase 字段](governance/phase.md)，其事实仍只存在于原生权威。
 
-## Pull requests
+Issue 与拉取请求的观察是外部事实，禁止据此静默授权、释放或移除本地执行资源。提供方不可用记为未知。
 
-A pull request delivers one leaf issue and uses a native non-closing reference
-by default. Its body states the resulting outcome, the bounded change, the
-verification performed, and the proved write boundary. A native closing
-reference is used only when every Issue acceptance condition is decidable and
-true at merge time. A pull request does not replace Concord Member, Claim,
-Boundary, Git, or repository-specific landing evidence.
+<a id="pull-requests"></a>
 
-One Issue may require more than one pull request. Each pull remains bounded to
-that Issue, and merge alone does not claim that release-dependent acceptance is
-complete.
+## 拉取请求
 
-For adopted acceptance, a closing reference additionally requires successful
-closure against the current declaration. Ordinary Refs pull requests may merge
-while release acceptance is outstanding; neither the label nor the checker
-turns source delivery into installed capability. Changes to a pull request's
-references or an Issue's labels, body, declarations or closure invalidate a
-stale successful check and require current evaluation. Read-only CI checks
-consume GitHub facts without local Concord execution state or session context.
-Introduce them observationally before making a narrow closing-reference check
-required, following the canary rule below.
+拉取请求交付一个叶节点 Issue，默认使用原生非关闭引用。正文须写实际结果、有界变更、已执行验证及证据所证明的写入边界。只有每项 Issue 验收条件在合并时均可判定且为真，才可用原生关闭引用。仍须分别满足 Concord Member、Claim、Boundary、Git 和仓库特定的落地取证要求。
 
-## Product guidance authorities
+同一 Issue 可有多个拉取请求，各自限定在该 Issue 内。合并只证明源码交付，依赖发布的验收须另行结清。
 
-A marker-bound product Skill is one declared by `release.skill = true`. Its new
-Depot generation contains exactly one regular file named `SKILL.md`. An
-installed managed seat contains that file and installer-owned `metadata.json`;
-no other content belongs in either shape. Historical Depot generations remain
-immutable. The singleton contract applies when consigning a new generation,
-and an upgrade removes companion files left by an earlier managed generation.
+对已纳管的验收，使用关闭引用还须已有针对当前声明的成功结案。release 验收尚未结清时，普通 Refs 拉取请求仍可合并，已安装能力须另行取证。拉取请求引用或 Issue 标签、正文、声明或结案一经变更，先前的成功检查失效，须重评当前事实。只读 CI 检查只消费 GitHub 事实，无需 Concord 本地执行状态或会话上下文。应先以观察模式引入，再按下文 canary 规则将范围明确的关闭引用检查设为必需。
 
-`SKILL.md` is the durable entry point for a product. It names the product's
-responsibility, core objects, invariants, minimal routine flow, and routes to
-the authorities needed for further action. It does not duplicate command or
-flag catalogues, organization policy, architecture reference material,
-dynamic versions or state, or fault-scenario encyclopedias. In particular, a
-managed product Skill has no `PATHS.md`, `SCENARIOS.md`, references directory,
-or equivalent companion content.
+<a id="product-guidance-authorities"></a>
+
+## 产品指引权威
+
+由 marker 绑定的 product Skill 以 `release.skill = true` 声明。其新 Depot generation 必须恰有一个名为 `SKILL.md` 的普通文件，大小不超过 3072 B。安装后的受管席位恰含该文件和安装器管理的 `metadata.json`。两种形态均禁止其他内容。历史 Depot generation 保持不可变。交存新 generation 时须满足单文件契约，升级时清除旧受管 generation 遗留的伴随文件。
+
+`SKILL.md` 是产品的持久入口，须指向产品的权责、核心对象和不变量，给出最小常规流程，并指向后续行动所需的权威。禁止复写命令或参数清单、组织政策、架构参考、动态版本或状态、故障场景大全。受管 product Skill 禁止附带 `PATHS.md`、`SCENARIOS.md`、references 目录或同类内容。
 
 Authority is divided as follows:
 
-- the product CLI's `--help` owns current command and flag grammar;
-- a code-addressed Cookbook owns bounded recovery for complex failures;
-- repository `AGENTS.md` owns repository-specific delivery constraints;
-- a marker-bound product Skill owns the durable entry point and the promise a
-  product makes to its users;
-- this repository owns organization-wide policy;
-- judged product source and documentation own architecture; and
-- errors, status, and audit output own current operational evidence.
+- 产品 CLI 的帮助（`--help`）定义当前命令与参数语法。
+- 以代码寻址的恢复手册（Cookbook）定义复杂故障的有界恢复。
+- 仓库章程（repository `AGENTS.md`）定义仓库特定的交付约束。
+- 由 marker 绑定的产品技能（product Skill）承载持久入口和面向用户的 Promise。
+- 本仓库拥有组织政策（organization-wide policy）。
+- 经裁决的产品源码（judged product source）定义架构。复杂语言、协议或设计系统的补充规格仅可按 [封域文档白名单](governance/bailiwick.md#unstructured-documents) 放在由 `AGENTS.md` 的 `## Authorities` 显式指认的根级唯一 `DESIGN.md`，禁止写路线图或复述 Charter。
+- 错误、状态及审计输出（errors, status, and audit output）是当前运行证据的权威。
 
-Complex recovery uses the shared `plumb::cookbook::{Code, Entry, Cookbook}`
-contract. Every emitted reference names one exact resolvable code; deterministic
-Human and JSON presentations carry equivalent entry content. Simple errors
-remain self-contained and emit no Cookbook reference. A product with no genuine
-complex recovery exposes no empty Cookbook command or placeholder entries.
+复杂恢复使用共享的 `plumb::cookbook::{Code, Entry, Cookbook}` 契约。每条引用必须指向一个确切可解析的代码。确定性的 Human 与 JSON 展示传达等价条目内容。简单错误须自足，禁止发出 Cookbook 引用。确无复杂恢复的产品不得暴露空 Cookbook 命令或占位条目。
 
-This contract does not govern application, plugin, template, or domain-knowledge
-Skills that are not marker-bound product guidance. Their owning system defines
-their shape and lifecycle.
+应用、插件、模板或领域知识等未绑定产品 marker 的 Skill，由各自所属系统定义形态和生命周期。
 
-## Distribution
+<a id="distribution"></a>
 
-Wharf's distribution record is the authority for how far a release marker has
-been distributed. An issue whose acceptance requires a stable release remains
-open until that record says the stable marker is complete. A source merge,
-release tag, workflow conclusion, or registry observation alone does not close
-it. Wharf records distribution and does not manage issue lifecycle.
+## 分发
 
-## Product version semantics
+Wharf 分发记录是发布 marker 分发进度的权威。需要 stable 发布的 Issue 须保持开启，直到记录确认该 stable marker 已完整分发。源码合并、发布 tag、工作流结论或 registry 观察都不能单独结案。Wharf 只记录分发，Issue 生命周期由 Issue 治理。
 
-Product versions have one meaning throughout PerishLab. Relative to the
-product's previous formal stable, a change to the boundary actually expressed
-by its schema and corresponding tests advances Y; an unchanged boundary
-advances Z. X is the user's explicit manual decision. Change size, Issue type,
-author intent and repository custom do not supply alternative meanings.
-PerishLab/.github#176 records the research and user decisions; #178 owns the
-first implementation and activation stage.
+<a id="product-version-semantics"></a>
 
-Schema includes the product's expressed public interfaces, formats and behavior
-contracts. Tests express their assertions, coverage and operating conditions.
-Adding coverage for an old promise or correcting an erroneous assertion still
-advances Y when the expressed boundary changes. A repair that restores the same
-boundary advances Z. A test implementation or material refactor may retain Z
-only with an accurate unchanged-boundary judgment. Neither raw byte differences
-nor unchanged case names alone decide semantic equality.
+## 产品版本语义
 
-The product owns its boundary and version. Shared cases identify the products
-whose boundaries they actually verify; a preparation dependency or runtime
-fixture is not automatically a verified subject. Changing a shared Scene
-generation does not automatically advance every consumer's Y. It can still
-invalidate qualification under that consumer's existing material contract.
+PerishLab 产品统一采用以下版本语义。相较于上个正式 stable，schema 和对应测试所表达的边界有变化则推进 Y，边界不变则推进 Z。X 由用户显式手工决定。变更大小、Issue 类型、作者意图和仓库习惯均不得另定语义。研究与用户决策见 PerishLab/.github#176，首阶段实现与激活由 #178 承载。
 
-Comparison binds the previous formal stable and the initial boundary anchor
-of its X.Y family. Every subsequent Z retains that same boundary; successive
-local reviews cannot authorize drift. Boundary observations and reviews bind
-their exact source, schema, case coverage, materials and comparison inputs.
-Missing history, unreadable material, conflicting identities or unresolved
-semantic impact remain unknown, never an empty or unchanged boundary. Removing
-a declaration or coverage cannot silently exit an activated requirement.
-Human or authorized agent review records its actual basis; mechanically
-checking that binding is not proof of arbitrary program equivalence, authentic
-review authority or user authorization for X.
+Schema 包含产品表达的公开接口、格式和行为契约。测试表达断言、覆盖与运行条件。旧承诺新增覆盖或纠正错误断言，只要所表达的边界变化，仍须推进 Y。修复若恢复同一边界则推进 Z。测试实现变更或大型重构只有在准确判定边界不变时才可保留 Z 语义。字节差异或用例名不变均不能单独裁定语义等价。
 
-Beta and RC markers retain their exact candidate identities. Input changes
-require renewed judgment before distribution and promotion. The existing
-ascending-marker rule remains: when abandoning a public higher-Y candidate
-leaves no semantic Z that can exceed it, stop and record the conflict. Never
-invent a boundary change, automatically advance X or remove public material
-to evade ordering. Choose available values within the required semantic
-dimension; Y and X reset subordinate positions. Stable promotion retains its
-existing same-source and completed-prerelease requirements.
+各产品拥有自己的边界与版本。共享用例须指明实际验证了哪些产品边界，准备依赖或运行时 fixture 不自动成为被验证对象。共享 Scene generation 的变化不会让所有消费者自动推进 Y，但可能使某消费者按现有材料契约取得的资格失效。
 
-These meanings do not promise API compatibility or permit estate breakage;
-the existing API/estate continuity and dependency policies remain. Version
-judgment does not replace Guard, qualification, content association, cleanup
-or distribution evidence. In particular, an unchanged boundary does not grant
-permission to reuse an invalid qualification.
+比较须绑定上个正式 stable 及其 X.Y 系列的初始边界锚点。同系列的每个后续 Z 必须维持该边界，连续局部审查不得放行累积漂移。边界观察和审查须绑定确切源码、schema、用例覆盖、材料与比较输入。历史缺失、材料不可读、身份冲突或语义影响未解均为未知，禁止当作空边界或边界不变。移除声明或覆盖不能静默退出已激活要求。人工或获授权的 Agent 须记录实际审查依据，机械校验该绑定不足以证明任意程序等价、审查权威真实或 X 已获用户授权。
 
-The semantic rule is domain-wide. Machine enforcement activates in explicit
-product/platform/medium scopes only after the matching formal producer and
-consumer, actual adoption and real positive/negative canaries are verified.
-Unactivated products follow the same rule and honest review requirements;
-unknown or incomplete coverage is not global success. First establish real
-baselines without rewriting historical releases or claiming their original
-compliance. Missing baselines do not default to either Y or Z. Plumb owns the
-shared declaration and judgment protocol, Seatrial owns tests and execution,
-and Wharf independently verifies and retains the release evidence. The first
-stage qualifies Plumb and Concord before extending the proven mechanism to
-other products and publication forms.
+Beta 和 RC marker 保持各自确切的候选身份。输入变更后须在分发或晋级前重新裁决。继续执行 marker 递增规则。若放弃已公开的较高 Y 候选导致没有任何符合语义的 Z 能超过它，须停止并记录冲突。禁止虚构边界变更、自动推进 X 或移除公开材料来规避排序。只在所要求的语义维度内选取可用值，Y 和 X 重置下位分量。stable 晋级仍须满足既有同源码和预发布已完成的要求。
 
-## Tool versions
+既有 API 与 estate 连续性、依赖政策仍适用。版本语义不承诺 API 兼容性，也不允许破坏 estate。Guard、鉴定、内容关联、清理和分发仍须分别取证。边界不变不能恢复已失效的鉴定资格。
 
-Everything first-party follows its latest stable, with no exception and no
-buffer. A first-party tool or distribution reference names a channel, never a
-version, digest or commit (third-party references are pinned, see
-"Organization workflow"); what actually ran is recorded in the run's log and evidence.
-First-party package requirements use `0`; committed lockfiles remain.
+版本语义全域适用。只有匹配的正式生产方和消费方、实际采用以及真实正反 canary 均已验证，才可在显式的产品、平台、介质范围内激活机器执行。未激活的产品同样须遵守语义规则并据实审查，未知或不完整的覆盖不能申报全域成功。先建立真实基线，禁止重写历史发布或声称其当时合规。缺基线时禁止默认推进 Y 或 Z。Plumb 拥有共享声明与裁决协议，Seatrial 负责测试与执行，Wharf 独立验证并保存发布证据。首阶段先鉴定 Plumb 与 Concord，再将经验证的机制扩展到其他产品和发布形式。
 
-The organization Guard resolves first-party packages (crates from the `perish`
-registry and `@perishlab` npm packages) to their latest stable before verifying.
-A lagging first-party lock entry is not a failure; incompatibility with the
-latest stable is. Local pre-commit Guard uses the committed lock. Evidence
-declares which context ran and records the exact package versions resolved.
-An unreadable registry is unknown, never a successful verification.
+<a id="tool-versions"></a>
 
-Wharf release builds use the same first-party resolution policy and record
-the exact versions in the distribution record. Each verification or build
-reads the current latest stable. A changed resolution before delivery requires
-fresh verification; a result for one package combination does not prove
-another. Third-party packages remain locked under Plumb's norms. `follow`
-converges committed manifests and lockfiles without making lock freshness a
-CI gate. Plumb owns the package-resolution and evidence implementation.
+## 工具版本
 
-Plumb is the single source of static repository norms; its rules and Cookbook
-are the norms. The domain's Node, pnpm and Rust versions live only in Plumb
-(`plumb metadata`), and Doctor refuses repository-declared tool versions.
+所有第一方内容一律跟随最新 stable，零例外、零缓冲。第一方工具或分发引用只写 channel，禁止指定版本、digest 或 commit。第三方引用按 [组织工作流](#organization-workflow) 固定。实际运行的版本须记入运行日志及证据。第一方包依赖要求使用 `0`，保留提交的锁文件。
 
-The environment provides the domain versions. CI runs in the Images
-environment, whose recipe is proved against `plumb metadata`. A local machine installs
-them as `plumb cookbook env.toolchain-domain` describes. Corepack is not used,
-because a pnpm behind corepack's shim chooses its version outside Plumb. Doctor
-refuses an environment whose tools differ from the domain versions. Guard
-refuses a tool that changes during a run, so install or replace tools while no
-Guard is running on that machine.
+组织 Guard 验证前将第一方包（`perish` registry 的 crate 和 `@perishlab` npm 包）解析到最新 stable。第一方锁条目滞后允许通过，和最新 stable 不兼容则失败。本地 pre-commit Guard 使用已提交的锁文件。证据须声明运行上下文并记录实际解析出的确切包版本。registry 不可读为未知，不能视为验证成功。
 
-A version move is a Plumb stable that changes `plumb metadata`, followed by an
-Images stable built from it. Repositories change nothing.
+Wharf 发布构建采用同一第一方解析规则，将确切版本写入分发记录。每次验证或构建均须读取当前最新 stable。交付前解析结果若改变，须重新验证，因为证据只覆盖原组合。第三方包继续按 Plumb 规范锁定。`follow` 收敛已提交的清单和锁文件，锁文件新鲜度不设为 CI 门禁。Plumb 拥有包解析和证据实现。
+
+Plumb 是静态仓库规范的唯一法源，其规则与 Cookbook 具有规范效力。全域 Node、pnpm 和 Rust 版本只存在于 Plumb（`plumb metadata`），Doctor 拒绝仓库另行声明工具版本。
+
+环境提供全域版本。CI 在 Images 环境运行，其构建配方按 `plumb metadata` 取证。本机按 `plumb cookbook env.toolchain-domain` 安装。禁止使用 Corepack，因为其 shim 会在 Plumb 外决定 pnpm 版本。Doctor 拒绝工具版本与全域不符的环境。Guard 拒绝运行中发生工具变化，只可在该机器没有 Guard 运行时安装或替换工具。
+
+升级工具版本须先通过一个变更 `plumb metadata` 的 Plumb stable，再发布从它构建的 Images stable。各仓库无需修改。
 
 ## Bailiwick configuration and norms
 
-The PerishLab bailiwick tool-configuration roster consists of five
-repository-level surfaces: `plumb.toml`, `ectropy.toml`, `runseal.toml`,
-`locus.toml`, and `sidecar.toml`. Under the target contract, domain-wide
-repository policy and bailiwick tool defaults converge into Plumb Depot
-(`configuration`), while each governed repository carries only its single
-`plumb.toml` entry for repository identity and repository-specific values.
-Domain toolchain versions in `plumb metadata` (coupled to `Images` stable) and
-Plumb's CLI and Cookbook remain governed by "Tool versions".
-PerishLab/.github#218 records these settled decisions.
-
-External ecosystem configurations (`.cargo/config.toml`, `.npmrc`,
-`biome.json`, `.gitignore`, `.gitattributes`, `Cargo.toml`, `package.json`,
-`tsconfig.json`, `Containerfile`, and analogous tool files) and
-repository-local service or runtime configurations (`ensign.toml`,
-`codehull.toml`, and gitignored local `santi.toml`) remain outside this
-convergence. External dependencies and runtime contracts stay explicitly
-exposed at the repository root rather than hidden behind a domain wrapper.
-
-Rollout is phased and tracked in Project #7 (`PerishLab · Bailiwick
-convergence`). Existing standalone `<tool>.toml` files remain valid until the
-consuming tools ship, qualify, and retire them repository by repository. This
-charter records both current migration truth and the target contract without
-claiming rollout is complete, honoring the truth-over-intention rule in
-[governance/bailiwick.md](governance/bailiwick.md#gaps).
-
-### Floating-latest Depot configuration
-
-Current truth: Wharf Depot currently lodges only `changelog`, `skill`, and
-`scene`; Plumb `proof.depot` hashes compiled-in `crates/cli/rules`; and
-standalone `<tool>.toml` files remain active. The floating-latest Depot
-`configuration` rules below are the target contract and activate only once
-Wharf, Plumb, and Ectropy ship Depot `configuration` support and pass their
-`PerishLab/plumb` canary.
-
-Under the target contract, domain-wide repository policy and bailiwick tool
-defaults move from compiled-in Plumb release artifacts to floating-latest Plumb
-Depot `configuration` generations published at
-`channels/stable/configurations/latest.json` and lodged solely by Wharf.
-
-Both local `plumb guard` / `plumb doctor` and CI Guard are strictly
-fail-closed: an unreachable Depot, broken signature or digest, or missing
-generation is `unknown` and refuses. Neither local nor CI execution silently
-falls back to an unverified or stale cache.
-
-Guard proofs bind the exact resolved Depot generation SHA256 (`proof.depot`).
-At `plumb land` and CI time, `proof.depot` must strictly equal the current
-floating-latest `configuration` generation; if Depot advanced between local
-commit and land, Guard is re-run against the current generation, consistent
-with the no-buffer rule in "Tool versions". Within a single Wharf `ship`
-workflow, the prepared snapshot pins its resolved `configuration` generation
-across jobs so an unrelated concurrent norm publish does not split an in-flight
-release.
-
-Advancing `channels/stable/configurations/latest.json` synchronously moves
-every repository's local `plumb guard` / `plumb doctor`, `plumb land`, CI
-Guard, and standalone `ectropy .` without waiting for a Plumb or `Images`
-release, while already-prepared in-flight Wharf `ship` snapshots remain
-isolated to their pinned generation. Recovery from a damaged Depot generation
-therefore requires only an explicit Wharf rollback or re-point to an
-already-published, verified immutable generation rather than rebuilding Plumb
-or `Images`.
-
-That rollback preserves audit lineage and never constitutes version pinning:
-repositories and tools still reference only
-`channels/stable/configurations/latest.json` with no client-side digest pin,
-buffer, or fallback cache, and only Wharf mutates the authoritative channel
-pointer. Proofs produced while a damaged generation was active are neither
-silently trusted nor erased: historical records preserve their exact
-`proof.depot` SHA256, and once Wharf rolls `latest.json` back, unlanded pull
-requests holding the damaged `proof.depot` fail `plumb land` and CI equality
-and must re-run Guard against the restored generation. The separate governance
-tracks for rule retirement (#210), policy snapshot identity (#214), and
-no-buffer blast radius and damaged-stable classification (#215) retain their
-own scope and are neither contradicted nor closed by this contract.
-
-### Ectropy `singleword` and name ownership
-
-Depot `configuration` support and unconditional `singleword` enforcement are
-now live across Wharf, Plumb (`v0.166.0+`), and Ectropy (`v0.19.0+`). Legacy
-standalone `ectropy.toml` remains supported only for transitional repositories
-that have not yet converged into `plumb.toml`.
-
-Ectropy retains all existing structural, limit, comment, syntax grant/ban, and
-test-hygiene laws. For `singleword`, whitelist and opt-out exemptions
-(`[[vocabulary.term]]`, `[[boundary]] allow = ["word"]`, and
-`[word] single = false`) are retired.
-
-`singleword` follows the cross-language first principle of name ownership.
-Identifiers declared by the repository (including explicit local aliases such
-as `use a::b as foo_bar`) are strictly single-word. Import-like bindings that
-adopt or fulfill names owned by an external namespace (such as `use`/`import`
-declarations, Rust trait `impl ... for ...` member signatures, `extern` FFI
-symbols, and analogous external host or runtime contracts) lie naturally
-outside `singleword` rather than receiving whitelist exemptions.
-
-Effective Ectropy policy is resolved from the Plumb Depot `configuration`
-defaults combined with `[ectropy]` in `plumb.toml`. Standalone `ectropy .`
-consumes that same effective policy and is equally fail-closed on Depot
-reachability or verification failure, while `plumb guard` passes its resolved
-Depot generation into Ectropy so Guard and Ectropy judge the exact same
-snapshot without TOCTOU split-brain. `[ectropy]` in `plumb.toml` is bounded
-to repository-specific scoping, grants, and bans and cannot re-introduce
-`singleword` exemptions (`[word] single = false`, `[[vocabulary.term]]`, or
-`[[boundary]] allow = ["word"]`). Repositories exempt from `plumb.toml` consume
-Depot `configuration` defaults directly.
-
-### Canary obligation
-
-Changes to Wharf's Depot `configuration` lodging and active norm publications,
-Plumb Depot `configuration` consumption, Wharf Guard authority, and Ectropy
-`singleword` enforcement are required-gate mechanism changes. Each is governed
-by the existing `PerishLab/plumb` real `plumb land` canary rule in
-"Organization workflow", and each Issue carrying such a change remains open
-until its post-distribution `PerishLab/plumb` real `plumb land` canary pull
-request is recorded on it.
-
-## Organization workflow
-
-This repository may carry organization-governance workflows selected directly
-by GitHub rulesets. Such a workflow owns only the provider trigger, the
-fixed invocation of a released control-plane command, the publication of
-that command's own evidence and the transport of that command's own declared
-compilation-material parcels between runs. It contains no product
-gate, repository-shape policy, release lifecycle, path filter, or target-repo
-caller.
-
-This repository carries no product, so its copy of the job is skipped here;
-its Issues still follow this document. A ruleset runs the same source in the target repository's
-event context.
-
-The organization Guard workflow checks out the exact event SHA and invokes
-`plumb guard` under explicit runtime selectors. Its job runs in the public
-Images environment `ghcr.io/perishlab/images:stable`, so Rust, Node, pnpm,
-Python and the common tool prerequisites are fixed before the job starts.
-Doctor checks that they are the domain versions Plumb carries (see "Tool
-versions"). The workflow neither selects a product gate nor installs a shadow
-toolchain. Build caching remains under Guard.
-
-In repositories with a root `Cargo.lock`, the job enables Guard's compiler
-cache (`PLUMB_GUARD_COMPILER_CACHE=sccache`) and uses released
-`plumb cache transport` to declare, restore and save compilation material.
-The product owns the opaque parcel, keys, identity, content validation and
-freshness; the workflow transports only its declared path. The current exact
-container ID lets Plumb independently observe and bind its immutable image.
-Source worktrees, Git administration, leases and Guard verdicts do not travel
-in this parcel. Only populated material after successful Guard is published;
-missing, rejected, stale or evicted material changes performance only.
-
-GitHub caches remain scoped to refs. This workflow instead transports repository
-artifacts: a new PR may fetch a successful canonical Guard attempt's parcel when
-Plumb verifies that its exact head tree
-is in fetched default-branch history. This read requires `actions: read`; the
-job retains `contents: read` and has no write permission. Artifact publication
-alone establishes neither default-branch acceptance nor a current verdict.
-Plumb bounds lookup/download, verifies the artifact digest and parcel, and
-isolates the read credential from repository execution and artifact storage.
-Lookup, restore and save failures leave actual Guard verification required.
-Material artifacts expire after one day; transport compression belongs to Plumb.
-The parcel is not also uploaded into Actions cache: duplicating the large
-material would add time and storage without a shared heat source for a new PR.
-No default-branch fill workflow or target-repository workflow is introduced.
-
-Guard runs with `--json` and prints its runtime document to the Job log while
-preserving the command's exit status. Only when it succeeds, the job attempts
-to upload a reusable copy as the run artifact `guard-runtime`, so that a Wharf release plan can
-reuse the verdict for an exactly identical package combination instead of
-verifying it again. Wharf re-checks the document against the combination it
-resolves itself and remains the only writer of its records; the workflow holds
-no Wharf credential; its read-only permissions are `contents: read` and
-`actions: read`.
-
-This copy is published best effort with a one-minute upload limit. Upload
-failure is reported as a warning and does not overturn a successful Guard.
-Missing, expired, unreadable or unqualified reusable evidence grants no pass:
-without another qualified record, Wharf runs full/head Guard on its exact
-prepared snapshot. Actual Guard failure still blocks delivery. A frozen plan's
-required evidence and Wharf's authoritative plan, workload and release writes
-remain mandatory; their absence or failure never becomes a cache miss.
-
-The workflow also asks released Plumb Guard and material transport to write
-bounded diagnostic records outside the source worktree. Each invocation uses
-a new file. These reports record monotonic phase budgets, available input and
-tool identities, reuse and partial collection; they never authorize a verdict
-or material reuse. Existing suite output remains in the Job log. The separate
-`guard-diagnostic-<attempt>` artifact is published best effort after success,
-failure or cancellation, with a one-minute upload limit and fourteen-day
-retention. It does not change validation exits, required checks or permissions.
-An absent finish, missing/expired artifact or terminated runner means partial
-or unknown evidence, never a successful check. The provider's Job/step records
-remain the authority for queue, Job and upload timing and attempt association.
-
-The private `@perishlab` npm packages are read through the organization secret
-`PERISHLAB_PACKAGES_READ`, a classic `read:packages` token; the job token asks
-for no package scope. The public Images environment itself needs no registry
-credential. It is referenced by its `stable` tag, which Wharf moves forward
-when it distributes an Images stable; the digest a job ran is in that job's
-log.
-
-Everything first-party the workflow runs follows the latest stable: the
-Images environment by its `stable` tag, Plumb and Ectropy through their
-managers' stable channel. Guard evidence binds the Plumb and Ectropy that
-actually ran and the job log records the image digest, so every commit still
-records exactly what judged it. A stable that tightens a
-law therefore reddens affected pull requests as soon as it is distributed;
-that is the intended signal, not a reason to pin.
-
-Mechanism changes to the required gate are complete only after one real
-`plumb land` on PerishLab/plumb succeeds under them, so the first merge to fail
-under a new mechanism is the rollout owner's canary rather than another
-session's delivery. Onboarding an existing rule to another repository follows
-the acceptance below.
-
-That onboarding is direct when the rule's behavior, enforcement, required
-workflow and tool parameters stay unchanged and every existing protection
-remains in force. After the rule is added, the target repository's first real
-pull request must pass the applicable checks and actually merge; that merge
-completes onboarding acceptance. It requires no Plumb change.
-
-The canary below covers mechanism changes to Guard rule behavior and
-enforcement, required workflow, and the Plumb, Ectropy and Images check
-mechanisms.
-
-- A scoped mechanism change, such as enforcement, a rule parameter or the
-  repository selection for a changed mechanism, first targets only
-  PerishLab/plumb. After a real `plumb land` succeeds under it, it widens to
-  its full repository selection. Adding a repository to an unchanged rule is
-  onboarding above.
-- A required-workflow change applies everywhere when it merges, because the
-  ruleset requires `guard.yml` on `main`. Its author lands on PerishLab/plumb
-  under the organization Guard right after the merge.
-- A Plumb, Ectropy or Images stable changes the gate everywhere at once. The
-  releaser lands on PerishLab/plumb under the organization Guard right after
-  the stable is distributed.
-- The window between such a change and that land is accepted.
-- When a mechanism change has no Plumb change pending, the next one to land
-  serves as the canary. The Issue carrying the change stays open until its
-  canary pull request is recorded on it.
-
-The ruleset requires `guard.yml` by path on `main`, without a commit SHA. A
-pull request is judged by the workflow as it stood at its latest event, so one
-opened before a workflow change needs a fresh event (push, or close and
-reopen) to be judged by the new one; a rerun keeps its original workflow.
-
-Third-party references stay immutable: every action by commit SHA, and the
-GitHub-hosted runner class declared explicitly. First-party products are
-referenced by channel and never pinned; what actually ran is recorded in the
-job log and Guard evidence, not in the reference.
-
-## Guard and Windtun
-
-Guard and Windtun address independent testing domains. Guard proves source
-closure admission: repository structure, dependencies, static constraints and
-self-contained behavior. Windtun qualifies distributed artifacts through
-integration behavior in their actual external environment. Seatrial executes
-Windtun suites; ship orchestrates them and stable promotion consumes their
-qualification evidence. These domains and their upstream and downstream checks
-together provide the workshop's quality assurance.
-
-PerishLab/.github#127 records the original test-placement model. #142 and #148
-carry its delivery and Windtun design; #149 introduces this domain contract.
-Every repository, Member and reviewer places a test by this boundary.
-
-A repository keeps only tests that need no external service. Behavior is
-tested in-process, through the repository's own router or library over
-in-memory or file stores. Beside it stays a thin smoke layer of the
-repository's own executable: ceremonies and refusals, one served health, and
-a client that needs a real socket, which uses a listener the test holds or
-port 0. Product `src` carries no test-only switch, mode or export.
-
-Every test that needs a real service such as Postgres or an S3 store, more
-than one server process, or more than one product lives in
-`PerishLab/seatrial`. Its Windtun cases are black-box. They drive formally
-distributed non-stable artifacts only through public interfaces: HTTP, CLI, wire protocols and
-files an executable is documented to read. They never link a product crate.
-A component that must be tested this way ships an executable for it; Keel
-ships `keel-api` and `keel` for this reason.
-
-A pure public library without an executable consumer suitable for the promised
-behavior has one narrow exception. Prefer an actual consumer's public executable
-interface when it can exercise that behavior. Otherwise Seatrial may own a
-separate conformance executable that links the library solely through its public
-API. This does not permit linking ordinary product internals, private APIs or
-implementation files. The library does not gain a product CLI, API, test-only
-switch or export to serve the test. PerishLab/.github#146 records this exception.
-
-The conformance executable and assertions belong to the Seatrial scene. A run
-binds the exact library package, source and dependency resolution it tested,
-alongside the executable and real service identities. First-party package
-requirements still follow the domain's current stable policy. Candidate source
-testing is explicitly identified and follows the current candidate admission
-protocol; it never stands in for consuming the formal release package. The
-exception changes neither lane isolation and cleanup nor the current suite's
-non-gating status.
-
-Seatrial provisions every run as a lane. Each network and volume carries
-`perish.owner` and `perish.lane`, no host port is published, an executable a
-case drives answers as `<component>.<ns>.internal` on port 8080, and teardown
-leaves nothing labelled with the run's lane. Each case gets a fresh database,
-estate file or bucket of its own; a case never resets shared state.
-
-### Product declaration and execution
-
-The product owns its Windtun requirements in its own `plumb.toml`. A top-level
-`[windtun]` table is a peer of `[guard]`; an independent testing domain does not
-create an independent configuration entrance. Plumb owns the shared declaration
-contract, parsing and static validation. Wharf consumes its normalized result
-bound to the exact source and manifest. Source Guard may validate that contract
-but never executes the published-artifact suite or adds a black-box PR wait.
-The legacy `[guard.seatrial]` form is migration input, not the domain hierarchy;
-new and legacy declarations together refuse rather than silently overriding.
-
-Scenes remain independently distributed through Depot. Seatrial follows the
-formal runner and scene channels under the current first-party policy and
-records the exact resolved identities. It provisions isolated lanes and drives
-public product artifacts without product source checkout or runtime Cargo
-builds. The narrow public-library conformance exception above retains its own
-package, program and resolution evidence. Candidate testing never substitutes
-for consuming the formal release it would qualify.
-
-Wharf starts the declared Windtun stage by default after the accurate
-non-stable distribution is ready. Ready means that the authoritative
-distribution record is complete for the exact source and publication attempt;
-a workflow title or conclusion alone proves no readiness. Windtun is a
-distinct post-distribution stage, whether composed as a job or workflow.
-Distribution completion and qualification remain separate facts. Windtun
-failure or retry does not rewrite whether the artifacts were distributed.
-
-Wharf reuses its existing workload/blob protocol for cross-job evidence.
-Each execution attempt has an immutable identity; deterministic build reuse
-does not authorize skipping a required test. Failed, cancelled and incomplete
-attempts remain evidence. Blob existence or a matching hash proves neither a
-pass nor a trusted issuer. Seatrial execution holds no publication credentials;
-the trusted control plane validates completeness and records the result.
-
-### Qualification and stable promotion
-
-Stable promotion requires a valid non-stable Windtun pass credential covering
-the content to be promoted. A pass grants qualification; it does not itself
-perform or authorize arbitrary publication. The product declares requirements,
-Seatrial executes, Wharf validates and publishes qualification evidence, and
-the promotion consumer verifies that evidence before using it.
-
-Qualification binds the actual product and service combination, declaration
-and required coverage, scene generation, runner and runtime identities,
-publication context, complete case results and successful cleanup. A
-cross-product pass proves only its recorded combination, not compatibility
-with arbitrary peers. Diagnostic subsets, missing cases or platforms,
-partial reports, cancellation, unknown cleanup, unavailable required evidence,
-wrong identity and untrusted records cannot qualify promotion. Removing a
-declaration or lacking a historical field does not create a passing exemption.
-
-Source commit equality, a version number, an OCI tag, a workflow green check,
-a run Artifact or a self-reported workload key is no substitute for the
-content association. Promotion reuses tested content and accepts only identity
-binding, signature or packaging transformations whose equivalence is proved
-for that platform and medium. Unknown differences or changed effective inputs
-require another non-stable test, not a same-source assumption. Linux evidence
-does not establish Windows, macOS or other publication-media equivalence.
-Resolved versions and digests in evidence identify what ran; they do not permit
-configuration pins that bypass the latest-stable policy.
-
-The trusted result is published under the product's existing release authority;
-complete payloads continue through the existing workload/blob mechanism.
-Discovery pointers do not replace immutable evidence references. Consumers
-check current requirements, coverage and actual input identities, refusing
-changed combinations, policy invalidation or revocation; an old green result
-does not erase a known newer failure. No arbitrary validity duration or
-flaky-test exemption is implied.
-
-Plumb provides early promotion refusal, and Wharf independently enforces the
-same qualification contract at publication boundaries. A direct dispatch or
-stable retry cannot bypass it. Publication preparation checks content
-association before irreversible writes; published readback and the final
-stable-pointer move verify the qualified references again. This promises no
-cross-registry atomic transaction.
-
-### Rollout
-
-The earlier phase-1 observational suite and phase-3 PR-candidate direction are
-historical rollout descriptions, superseded by the default non-stable-ready
-path above. Windtun does not make PRs wait. Source delivery, installed
-capability, durable qualification and enforced promotion are distinct
-acceptance obligations; a governance merge alone proves none of the latter.
-
-Implementation and enforcement expand through explicit leaves of #142 with
-their own product, platform and medium evidence and real canaries. Until the
-corresponding implementation and canary are verified, record observation as
-observation and unknown coverage as unknown; never claim the promotion gate
-is already active. Within an activated scope, qualification is mandatory,
-not an optional post-release observation. Rollout coverage does not redefine
-the target contract or turn an unsupported scope into a successful check.
-
-## Concurrency protection
-
-Execution protection is business-neutral. Radicula owns the Rust lock factories,
-scoped execution adapters, method macros and their carrier algorithms. Radicula
-remains a closed root workspace in the PerishLab library graph. Its Rust libraries
-may depend on one another as a DAG, but no library may reach another PerishLab
-product library. Public capabilities retain distinct responsibilities and share
-one release version; technical crate groups describe capabilities, not dependency
-exemptions.
-Callers own resource identity, lock-key/domain selection, admission policy,
-transactions, data consistency, permissions and recovery.
-
-The root boundary covers normal, build, dev, proc-macro, optional and platform
-branches, including paths through third-party packages and generated-code
-requirements. Internal cycles and external domain paths remain violations;
-unqualified closure evidence remains unknown. Cargo manifests own the actual
-edges. Execution of released domain CLIs for checking, delivery and distribution
-is outside the library graph. This Rust contract does not qualify unsupported
-package-manager or target coverage.
-
-A scoped call owns acquisition, execution and release. Success, business failure,
-panic unwinding and asynchronous cancellation must settle its local protection.
-Cleanup failure retains business output or failure and makes uncertain admission
-explicit; it must not silently permit another execution. Leases, renewal and
-fencing qualify their actual backend guarantees rather than promising rollback
-or remote write authority. Process abort or machine loss does not run language
-cleanup and needs the carrier's independently verified recovery guarantees.
-
-Retain a stable factory/gate binding for the intended concurrency domain. A new
-binding per call is not shared exclusion. Existing-file protection preserves the
-original open handle and cursor; it must not silently reopen or clone the file.
-Long-lived sessions retain their Permit/Held for the complete session, rather
-than shrinking the interval to individual IO calls. A retained File-return
-compatibility adapter states its lifetime and delegates the carrier algorithm.
-
-Typed data Mutex/RwLock remain responsible for safe mutable access. Unit payload
-alone does not prove an execution-only role: an external data or poison protocol
-can depend on that lock. Migrate only after reviewing the actual callers,
-identity, hold interval and fault contract. Cross-language consumers meet the
-same scoped-release and concurrency guarantees using their native mechanisms;
-this phase requires no Rust FFI or cross-language SDK.
-
-Native locking outside the designated carrier implementation requires an exact
-technical disposition: resolved call/type, production or test role, owning
-protocol, hold/release evidence, cfg/platform and verification. Interoperability
-fixtures, standard IO synchronization and data protection are distinct roles;
-Cargo.lock filenames or positional FileExt IO are not execution-lock findings.
-No whole-path exemption or version pin substitutes for that disposition.
-
-Inventory binds repository commit, relevant dependencies and tool identity,
-source spans, resolved or inferred type evidence, lock domain/lifetime and
-feature/target coverage. Dynamic, generated, macro-hidden or unsupported cases
-remain unknown. Inspection is not enforcement: each activated scope records its
-validated rule, distributed and installed tool, actual activation and real land
-canary. New repositories, calls, features and targets enter that coverage; an
-unread or unsupported scope is never reported as a passing global check.
-
-## Repository defaults
-
-The issue forms and pull-request template in this repository are the PerishLab
-defaults for human work. Auto issues are created programmatically using the
-registered body contract and have no human form. Blank Issue creation is
-disabled. Plumb refuses repository-local forms and templates; an exception
-requires a change to this policy.
-
-Repository `AGENTS.md` files contain only product-specific constraints and
-exceptions plus an explicit route to this canonical governance document. Read
-that document at work start and again before delivery or Issue closure. A root
-entry must make the route discoverable without assuming a product Skill will
-supply it. They do not copy this organization-wide protocol. If the canonical
-document cannot be read, report that missing authority rather than reconstruct
-it from memory.
-
-## Maintenance
-
-This repository is maintained manually. It contains no product-local workflow,
-release lifecycle, generated projection, or Plumb configuration. GitHub owns
-issue types and relationships; this repository owns the default forms,
-organization-governance workflow sources, and the human-readable protocol they
-project.
-
-Wharf distributes Plumb and is therefore not governed by it: it has no Plumb
-configuration and carries its own workflows and gates, stated in its
-`AGENTS.md`. Its only gate is its own `.githooks/pre-commit`, maintained in
-the Wharf repository; its workflows orchestrate, and Plumb only checks the
-shape of a declaration. The organization ruleset still applies to its default
-branch: changes arrive by squash pull request, without force pushes or
-deletion, and no status check is required. Its Issues and pull requests still
-follow this document.
+PerishLab 封域工具配置有五个仓库级权威面，分别为 `plumb.toml`、`ectropy.toml`、`runseal.toml`、`locus.toml` 和 `sidecar.toml`。目标契约将全域仓库政策及封域工具默认值收敛到 Plumb Depot（`configuration`），受管仓库仅以 `plumb.toml` 声明仓库身份和特有值。全域工具链版本由 `plumb metadata` 给出并绑定 `Images` stable，Plumb CLI 和 Cookbook 仍按 [工具版本](#tool-versions) 治理。相关决策见 PerishLab/.github#218。
+
+外部生态配置（`.cargo/config.toml`、`.npmrc`、`biome.json`、`.gitignore`、`.gitattributes`、`Cargo.toml`、`package.json`、`tsconfig.json`、`Containerfile` 及类似工具文件）和仓库本地服务或运行时配置（`ensign.toml`、`codehull.toml` 和被 Git 忽略的本地 `santi.toml`）留在收敛范围之外。外部依赖和运行时契约须在仓库根级显式公开，禁止藏在全域包装层后。
+
+分阶段铺开由 Project #7（`PerishLab · Bailiwick convergence`）跟踪。在消费工具发布并通过鉴定、逐仓退役之前，独立 `<tool>.toml` 文件仍有效。本 Charter 同时记录当前迁移事实和目标契约，按 [Gaps](governance/bailiwick.md#gaps) 明示完成范围。
+
+<a id="floating-latest-depot-configuration"></a>
+
+### Depot 配置跟随最新 generation
+
+此迁移起点的事实是 Wharf Depot 只交存 `changelog`、`skill` 和 `scene`，Plumb 的 `proof.depot` 对编入的 `crates/cli/rules` 取哈希，独立 `<tool>.toml` 仍在使用。下述随最新 generation 浮动的 Depot `configuration` 规则是目标契约，须待 Wharf、Plumb 和 Ectropy 发布支持并通过 `PerishLab/plumb` canary 后激活。
+
+目标契约将全域仓库政策和封域工具默认值从 Plumb 编译产物迁出，改由 `channels/stable/configurations/latest.json` 指向当前的 Plumb Depot `configuration` generation，仅 Wharf 可交存。
+
+本地 `plumb guard`、`plumb doctor` 及 CI Guard 一律 fail-closed。Depot 不可达、签名或 digest 有误、generation 缺失均判作 `unknown` 并拒绝。禁止静默回退到未验证或陈旧缓存。
+
+Guard 证明的 `proof.depot` 必须绑定解析出的确切 Depot generation SHA256。在 `plumb land` 和 CI 时，`proof.depot` 必须严格等于当前浮动的最新 `configuration` generation。若 Depot 在本地提交后、落地前已推进，须对当前 generation 重跑 Guard，以符合 [工具版本](#tool-versions) 的零缓冲规则。单次 Wharf `ship` 的准备快照跨 Job 固定已解析的 `configuration` generation，使并发发布规范不会切分正在进行的发布。
+
+推进 `channels/stable/configurations/latest.json` 同步切换各仓库的本地 `plumb guard`、`plumb doctor`、`plumb land`、CI Guard 和独立 `ectropy .`，无需等待 Plumb 或 Images 发布。已准备的在途 Wharf `ship` 快照仍隔离在其绑定的 generation。若 Depot generation 损坏，只需由 Wharf 显式回滚或改指已发布且验证过的不可变 generation，无需重建 Plumb 或 Images。
+
+回滚保留审计谱系。仓库和工具仍只引用 `channels/stable/configurations/latest.json`，禁止客户端固定 digest、设置缓冲或用缓存兜底，只有 Wharf 可改权威 channel 指针。保存损坏 generation 生效期间证明中确切的 `proof.depot` SHA256。Wharf 回滚 `latest.json` 后，仍持有受损 `proof.depot` 的未落地拉取请求会在 `plumb land` 与 CI 的等值检查中失败，须按恢复后的 generation 重跑 Guard。规则退役（#210）、政策快照身份（#214）、零缓冲影响范围和受损 stable 分类（#215）各保原治理范围，本契约不抵触或结清它们。
+
+<a id="ectropy-singleword-and-name-ownership"></a>
+
+### Ectropy 的 `singleword` 与名称归属
+
+Wharf、Plumb（`v0.166.0+`）及 Ectropy（`v0.19.0+`）已上线 Depot `configuration` 支持和无条件的 `singleword` 强制执行。独立 `ectropy.toml` 只支持尚未收敛到 `plumb.toml` 的过渡仓库。
+
+Ectropy 保留既有结构、限额、注释、语法许可与禁用、测试规范。废除 `singleword` 白名单和退出豁免，包括 `[[vocabulary.term]]`、`[[boundary]] allow = ["word"]` 和 `[word] single = false`。
+
+`singleword` 依跨语言的名称归属原则执行。仓库声明的标识符必须是单字，包括 `use a::b as foo_bar` 这类显式本地别名。承接外部命名空间名称的绑定自然不属于该规则的管辖范围，包括 `use`、`import` 声明、Rust trait 的 `impl ... for ...` 成员签名、`extern` FFI 符号及类似外部宿主或运行时契约。此规则不设白名单豁免。
+
+有效 Ectropy 政策由 Plumb Depot `configuration` 默认值与 `plumb.toml` 的 `[ectropy]` 合成。独立 `ectropy .` 消费同一有效政策，Depot 不可达或验证失败时同样 fail-closed。`plumb guard` 将已解析的 Depot generation 传给 Ectropy，保证两者裁决同一确切快照，避免 TOCTOU 分裂。`plumb.toml` 的 `[ectropy]` 只可设置仓库特定范围、许可和禁用，禁止重引入 `[word] single = false`、`[[vocabulary.term]]` 或 `[[boundary]] allow = ["word"]` 等 `singleword` 豁免。无需 `plumb.toml` 的仓库直接消费 Depot `configuration` 默认值。
+
+<a id="canary-obligation"></a>
+
+### Canary 义务
+
+变更 Wharf Depot `configuration` 交存与生效规范发布、Plumb Depot `configuration` 消费、Wharf Guard 权威或 Ectropy `singleword` 强制执行，均属于必需门禁机制变更。各项均须遵循 [组织工作流](#organization-workflow) 所定 `PerishLab/plumb` 的真实 `plumb land` canary 规则。承载此类变更的 Issue 须保持开启，直至将分发后 `PerishLab/plumb` 的真实 `plumb land` canary 拉取请求记入该 Issue。
+
+<a id="organization-workflow"></a>
+
+## 组织工作流
+
+本仓库可承载由 GitHub ruleset 直接选取的组织治理工作流。此类工作流只负责提供方触发、固定调用已发布的控制面命令、发布该命令自身的证据，以及跨运行传输该命令自行声明的编译材料包。禁止包含产品门禁、仓库结构政策、发布生命周期、路径过滤或目标仓库调用方。
+
+本仓库没有产品，因此本仓库中的该 Job 跳过，本仓库的 Issue 仍遵循本文。ruleset 在目标仓库的事件上下文中运行同一源码。
+
+组织 Guard 工作流检出确切事件 SHA，使用显式运行时选择器调用 `plumb guard`。Job 在公开的 Images 环境 `ghcr.io/perishlab/images:stable` 运行，Rust、Node、pnpm、Python 和常用工具前置条件在启动前已确定。Doctor 验证它们符合 Plumb 持有的 [全域版本](#tool-versions)。禁止工作流选择产品门禁或安装影子工具链。构建缓存仍由 Guard 管理。
+
+有根级 `Cargo.lock` 的仓库启用 Guard 编译缓存（`PLUMB_GUARD_COMPILER_CACHE=sccache`），并用已发布的 `plumb cache transport` 声明、恢复及保存编译材料。产品拥有不透明材料包、键、身份、内容验证与新鲜度，工作流只传输声明的路径。当前确切容器 ID 供 Plumb 独立观察并绑定不可变镜像。禁止通过材料包传输源码工作树、Git 管理数据、租约或 Guard 裁决。仅在 Guard 成功后发布有内容的材料。缺失、拒绝、过期或被逐出的材料仅影响性能。
+
+GitHub cache 受 ref 约束。此工作流用仓库 artifact 传输材料。Plumb 核实一次成功的权威 Guard 尝试所绑定的确切 head 树位于已抓取的默认分支历史时，新 PR 可取其材料包。读取须有 `actions: read`，Job 保留 `contents: read`，没有写权限。单独发布 artifact 不建立默认分支验收或当前裁决。Plumb 限制查找与下载，验证 artifact digest 和材料包，并将读凭据与仓库执行及 artifact 存储隔离。查找、恢复或保存失败时仍须运行实际 Guard。材料 artifact 一天后过期，传输压缩归 Plumb。禁止把同一材料重复上传至 Actions cache，以免增加时间和存储开销且无法为新 PR 提供共享预热。禁止新增默认分支填充工作流或目标仓库工作流。
+
+Guard 用 `--json` 运行，将运行时文档写入 Job 日志并保持命令退出状态。仅在成功时，Job 尝试上传可复用副本为运行 artifact `guard-runtime`，供 Wharf 发布计划在完全相同的包组合上复用裁决。Wharf 以自行解析的组合复核该文档，且独占自身记录的写入权。工作流没有 Wharf 凭据，只具 `contents: read` 与 `actions: read`。
+
+副本限一分钟尽力上传，失败记警告，原成功裁决仍有效。复用证据缺失、过期、不可读或未通过鉴定时均不授予通过。在没有其他合格记录时，Wharf 在自身确切准备快照上运行 full/head Guard。实际 Guard 失败仍阻止交付。冻结计划所需证据及 Wharf 的权威计划、workload 和发布写入均为硬性要求，缺失或失败不得当作缓存未命中。
+
+工作流还要求已发布的 Plumb Guard 和材料传输命令在源码工作树外写有界诊断记录，每次调用新建文件。报告记录单调时钟的阶段预算、可用输入和工具身份、复用情况与部分采集，禁止据此批准裁决或材料复用。既有套件输出仍留在 Job 日志。独立的 `guard-diagnostic-<attempt>` artifact 在成功、失败或取消后尽力发布，上传限一分钟，保留十四天。诊断不得改变验证退出状态、必需检查或权限。未记录结束、artifact 缺失或过期、runner 被终止均标作部分证据或未知。排队、Job 及上传耗时与尝试归属以提供方 Job 和 step 记录为准。
+
+私有 `@perishlab` npm 包使用组织 secret `PERISHLAB_PACKAGES_READ`（classic `read:packages` token）读取，Job token 无需包权限。公开 Images 环境无需 registry 凭据，引用其 `stable` tag，由 Wharf 分发 Images stable 时推进。Job 日志须记录实际运行的镜像 digest。
+
+工作流运行的全部第一方内容跟随最新 stable。Images 环境用 `stable` tag，Plumb 和 Ectropy 用各自管理器的 stable channel。Guard 证据绑定实际运行的 Plumb、Ectropy，Job 日志记录镜像 digest，每个提交均可查到确切裁决依据。收紧规则的 stable 一经分发即应使受影响拉取请求变红，禁止为规避此信号而固定版本。
+
+必需门禁的机制变更须经一次在新机制下成功的 PerishLab/plumb 真实 `plumb land` 才算完成。铺开责任方先承接 canary，避免其他会话的交付成为首个失败合并。将既有规则接入其他仓库时遵循下述验收。
+
+规则行为、强制执行方式、必需工作流和工具参数均保持原样且既有保护持续生效时，可直接接入。加入规则后，目标仓库的首个真实拉取请求须通过适用检查并实际合并，合并即结清接入验收，无需 Plumb 变更。
+
+Canary 覆盖 Guard 规则行为与强制执行、必需工作流、Plumb、Ectropy 和 Images 检查机制的变更。
+
+- 有限范围的机制变更（如执行方式、规则参数或已变更机制的仓库选择）首先只面向 PerishLab/plumb。一次真实 `plumb land` 成功后才扩至全部目标仓库。将仓库加入未变的规则按上文接入办理。
+- 必需工作流变更一合并即全域生效，因为 ruleset 要求 `main` 上的 `guard.yml`。作者须在合并后立即于 PerishLab/plumb 的组织 Guard 下落地。
+- Plumb、Ectropy 或 Images stable 会同时改变各仓库的门禁。发布者须在 stable 分发后立即于 PerishLab/plumb 的组织 Guard 下落地。
+- 允许上述变更与 canary 落地之间的时间窗口。
+- 机制变更发生时若无待落地 Plumb 变更，则下一项真实落地作为 canary。承载机制变更的 Issue 保持开启，直至在其中记录 canary 拉取请求。
+
+Ruleset 按 `main` 上的路径要求 `guard.yml`，不指定 commit SHA。拉取请求按最近一次事件时的工作流裁决。在工作流变更前开启的请求须触发新事件（push 或关闭并重开）才能采用新工作流，rerun 沿用原工作流。
+
+第三方引用须不可变，每个 action 按 commit SHA 固定，GitHub 托管 runner 类别须显式声明。第一方产品仅按 channel 引用，禁止固定。实际运行内容记在 Job 日志与 Guard 证据中。
+
+<a id="guard-and-windtun"></a>
+
+## Guard 与 Windtun
+
+Guard 与 Windtun 分属独立测试范围。Guard 验证源码闭包准入，包括仓库结构、依赖、静态约束和自包含行为。Windtun 在真实外部环境中通过集成行为鉴定已分发产物。Seatrial 执行 Windtun 套件，ship 编排执行，stable 晋级消费鉴定证据。两者连同上下游检查构成工作环境的质量保障。
+
+初始测试归属模型见 PerishLab/.github#127，交付与 Windtun 设计见 #142、#148，全域契约由 #149 引入。每个仓库、Member 及审查者须按此边界放置测试。
+
+仓库内只保留无需外部服务的测试。行为测试在进程内经自有 router 或 library 操作内存或文件存储。另保留一层精简的自有可执行文件冒烟测试，覆盖调用流程和拒绝、一个实际提供服务的健康检查，以及需用真实 socket 的客户端，由测试持有监听器或使用端口 0。产品 `src` 禁止测试专用开关、模式或导出。
+
+需要 Postgres、S3 等真实服务、多个服务进程或多个产品的测试一律置于 `PerishLab/seatrial`。其 Windtun 用例按黑盒执行，仅通过公开接口驱动正式分发的非 stable 产物，包括 HTTP、CLI、wire protocol 及文档声明可执行文件会读取的文件。禁止链接产品 crate。须以此方式测试的组件要发布可执行文件，Keel 因此交付 `keel-api` 和 `keel`。
+
+没有适当可执行消费者的纯公共库有一项窄例外。能够覆盖承诺行为时，优先使用真实消费者的公开可执行接口。否则 Seatrial 可拥有独立的 conformance 可执行文件，仅通过公开 API 链接库。禁止链接普通产品内部实现、私有 API 或实现文件。禁止为该测试给库增加产品 CLI、API、测试专用开关或导出。例外见 PerishLab/.github#146。
+
+Conformance 可执行文件和断言归 Seatrial scene。运行证据须同时绑定所测确切库包、源码、依赖解析、可执行文件及真实服务身份。第一方包要求仍按全域最新 stable 政策。候选源码测试须显式标明并遵循当前候选准入协议，正式发布包的实际消费仍须独立验证。例外仍遵循 lane 隔离、清理要求及当前套件的非门禁地位。
+
+Seatrial 为每次运行分配 lane。各网络和卷都带 `perish.owner` 与 `perish.lane`，禁止发布宿主端口。用例驱动的可执行文件以 `<component>.<ns>.internal` 在端口 8080 响应。清理不得留下带该运行 lane 标签的资源。每个用例使用新建的专属数据库、estate 文件或 bucket，禁止重置共享状态。
+
+<a id="product-declaration-and-execution"></a>
+
+### 产品声明与执行
+
+产品在自有 `plumb.toml` 声明 Windtun 要求。顶层 `[windtun]` 与 `[guard]` 同级，独立测试范围沿用同一配置入口。Plumb 拥有共享声明契约、解析及静态验证。Wharf 消费绑定确切源码与清单的规范化结果。源码 Guard 可验证契约，禁止执行已发布产物套件或为 PR 增设黑盒等待。旧 `[guard.seatrial]` 仅作迁移输入，新旧声明并存须拒绝，禁止静默覆盖。
+
+Scene 经 Depot 独立分发。Seatrial 按当前第一方政策跟随正式的 runner 和 scene channel，记录确切解析身份。它创建隔离 lane，驱动公开产品产物，无需检出产品源码或在运行时执行 Cargo 构建。上述公共库 conformance 窄例外保留独立的包、程序及解析证据。候选测试仍须与所鉴定正式发布的实际消费分别取证。
+
+当确切的非 stable 分发就绪后，Wharf 默认启动已声明的 Windtun 阶段。就绪须以确切源码与发布尝试的权威分发记录完成为准，工作流标题或结论不足以证明。Windtun 是独立的分发后阶段，可编排为 Job 或工作流。分发完成与鉴定各自独立，Windtun 失败或重试不改写产物是否已分发。
+
+跨 Job 证据复用 Wharf 现有 workload/blob 协议。每次执行尝试有不可变身份，确定性构建复用也不能跳过必需测试。失败、取消和未完成的尝试仍保留为证据。Blob 存在或哈希相符不足以证明通过或签发方可信。Seatrial 执行端不持发布凭据，由可信控制面验证完整性并记录结果。
+
+<a id="qualification-and-stable-promotion"></a>
+
+### 鉴定与 stable 晋级
+
+Stable 晋级必须持有覆盖待晋级内容的有效非 stable Windtun 通过凭证。凭证只授予鉴定资格，不执行或授权其他发布。产品声明要求，Seatrial 执行，Wharf 验证并公布鉴定证据，晋级消费者使用前须验证该证据。
+
+鉴定绑定实际产品和服务组合、声明及必需覆盖、scene generation、runner 及运行时身份、发布上下文、完整用例结果和成功清理。跨产品通过只证明所记录的组合。诊断子集、缺用例或平台、部分报告、取消、清理未知、必需证据不可用、身份错误或记录不可信均不得用于晋级。移除声明或历史字段缺失不得作为通过豁免。
+
+源码 commit 相同、版本号、OCI tag、工作流绿灯、运行 Artifact 或自报 workload key 都不能替代内容关联证明。晋级须复用经过测试的内容，仅允许在相应平台及介质上已证明等价的身份绑定、签名或打包转换。差异未知或有效输入变更，须再做非 stable 测试，不得从同源码推定等价。Linux 证据不足以证明 Windows、macOS 或其他发布介质等价。证据里的解析版本和 digest 用于标识实际运行输入，不得用于绕过最新 stable 政策的配置固定。
+
+可信结果通过产品既有发布权威公布，完整负载仍走既有 workload/blob 机制。发现指针不能代替不可变证据引用。消费者核对当前要求、覆盖及实际输入身份，须拒绝组合变更、政策失效或撤销。旧的绿色结果无法消除已知的新失败。禁止自行引入有效期或不稳定测试豁免。
+
+Plumb 提前拒绝不合格晋级，Wharf 在发布边界独立执行相同鉴定契约。直接 dispatch 或 stable 重试不得绕过。发布准备须在不可逆写入前检查内容关联，发布回读及最终稳定指针推进时再次验证合格引用。此流程不承诺跨 registry 原子事务。
+
+<a id="rollout"></a>
+
+### 铺开
+
+阶段 1 的观察套件和阶段 3 的 PR 候选方向属于历史铺开记录，现已切换至上述非 stable 分发就绪后的默认路径。Windtun 不要求 PR 等待。源码交付、安装能力、持久鉴定和强制晋级分别验收，治理文档单独合并不足以证明安装能力、持久鉴定或强制晋级。
+
+通过 #142 的显式叶节点逐步扩展实现和强制执行，各有对应产品、平台、介质证据和真实 canary。对应实现和 canary 验证前，只记录已观察事实及未知覆盖，禁止声称晋级门禁已激活。已激活范围内必须鉴定。铺开覆盖不改变目标契约，未支持范围不得记录为检查成功。
+
+<a id="concurrency-protection"></a>
+
+## 并发保护
+
+执行保护独立于业务。Radicula 持有 Rust 锁工厂、作用域执行适配器、方法宏及底层承载算法。Radicula 在 PerishLab 库依赖图中仍是封闭的根 workspace。其 Rust 库可按 DAG 相互依赖，但任一库均不得触达其他 PerishLab 产品库。公开能力各保独立职责，共用一个发布版本。技术 crate 分组只描述能力，不授予依赖豁免。调用方负责资源身份、锁键及锁域选择、准入政策、事务、数据一致性、权限及恢复。
+
+根边界覆盖 normal、build、dev、proc-macro、可选及平台依赖分支，包括经过第三方包的路径与生成代码的依赖要求。内部环与跨域路径都是违规，未鉴定的闭包证据视为未知。实际依赖边由 Cargo 清单定义。用于检查、交付和分发的已发布域内 CLI 执行处于库依赖图之外。未支持的包管理器或目标覆盖不受此 Rust 契约鉴定。
+
+一次作用域调用拥有获取、执行和释放职责。成功、业务失败、panic 展开和异步取消均须结清本地保护。清理失败时保留业务输出或失败信息，显式记录准入不确定性，禁止静默允许另一次执行。租约、续期和 fencing 只按实际后端保证鉴定，不承诺回滚或远端写权限。进程 abort 或机器丢失不会运行语言清理，须依赖底层承载机制独立验证过的恢复保证。
+
+为预期并发域保留稳定的 factory/gate 绑定。每次调用新建绑定无法共享互斥。既有文件保护须保留原始打开句柄和游标，禁止静默重开或克隆文件。长会话必须持有 Permit/Held 贯穿整个会话，禁止把保护区间缩至单次 IO。保留的 File 返回兼容适配器须声明生命周期，并委托底层承载算法。
+
+有类型数据的 Mutex/RwLock 继续负责安全可变访问。Unit 负载本身不足以证明锁仅用于执行保护，外部数据或 poison 协议可能依赖它。必须先审查实际调用方、身份、持有区间及故障契约，方可迁移。跨语言消费者以原生机制满足同等作用域释放和并发保证，本阶段无需 Rust FFI 或跨语言 SDK。
+
+指定承载实现之外的原生锁须给出确切技术处置，包含解析出的调用和类型、生产或测试角色、所属协议、持有与释放证据、cfg 和平台及验证。互操作 fixture、标准 IO 同步与数据保护角色各异。Cargo.lock 文件名或位置式 FileExt IO 不构成执行锁发现。禁止用整路径豁免或固定版本代替处置。
+
+盘点须绑定仓库 commit、相关依赖及工具身份、源码位置、解析或推断的类型证据、锁域与生命周期，以及 feature 和目标覆盖。动态、生成、被宏隐藏或未支持的情况记为未知。检查与实际执行须分别取证。每个已激活范围须记录经验证的规则、已分发且已安装的工具、实际激活以及真实 land canary。新仓库、调用、feature 和目标均进入覆盖，未读或未支持范围不得报为全域通过。
+
+<a id="repository-defaults"></a>
+
+## 仓库默认项
+
+本仓库的 Issue 表单及拉取请求模板是 PerishLab 人工工作的默认项。Auto Issue 按注册正文契约由程序创建，不设人工表单。禁止创建空白 Issue。Plumb 拒绝仓库本地表单和模板，例外须先修改本政策。
+
+仓库 `AGENTS.md` 只写产品特定约束与例外，并显式链接本治理法源。工作开始时及交付或关闭 Issue 前均须阅读本文。根级入口必须能让读者直接找到法源，不能依赖产品 Skill 提供入口。禁止复制本组织协议。无法读取法源时须报告权威缺失，禁止凭记忆重建。
+
+<a id="maintenance"></a>
+
+## 维护
+
+This repository is maintained manually.
+
+本仓库手工维护，禁止添加产品本地工作流、发布生命周期、生成投影或 Plumb 配置。GitHub 拥有 Issue 类型和关系，本仓库拥有默认表单、组织治理工作流源码及其投影的人类可读协议。
+
+Wharf 分发 Plumb，因此不受它治理。Wharf 无 Plumb 配置，其工作流和门禁由自身 `AGENTS.md` 说明。Wharf 唯一门禁是本仓维护的 `.githooks/pre-commit`，其工作流负责编排，Plumb 只检查声明结构。默认分支仍受组织 ruleset 约束，变更须经 squash 拉取请求，禁止强推或删除，不要求状态检查。其 Issue 和拉取请求仍遵循本文。

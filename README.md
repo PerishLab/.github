@@ -1,18 +1,9 @@
-# PerishLab collaboration defaults
+# PerishLab 协作默认规范
 
-This repository carries the organization-wide issue and pull-request surface
-for PerishLab. Product repositories inherit these defaults and do not carry
-local overrides.
+本仓库提供 PerishLab 全组织的 Issue 表单和拉取请求模板。产品仓库必须继承这些默认项，禁止本地覆盖。
 
-[GOVERNANCE.md](GOVERNANCE.md) defines Issues and pull requests as the sole
-durable work ledger and bounds Concord to Issue-anchored local execution.
-Read it at work start and before delivery or closure. It also defines source
-and release acceptance targets and their session-associated comment closure.
-Repository entry points link to that document rather than copying its policy.
+[GOVERNANCE.md](GOVERNANCE.md) 规定 Issue 与拉取请求如何承载唯一持久工作记录，将 Concord 限定于以 Issue 为锚的本地执行，并定义 `acceptance:source`、`acceptance:release` 以及关联会话的评论验收。工作开始时及交付或关闭 Issue 前均须阅读。仓库入口只链接法源，禁止复写政策。
 
-The domain charter and full bailiwick map live in
-[governance/domain.md](governance/domain.md). The bailiwick contract lives in
-[governance/bailiwick.md](governance/bailiwick.md).
+域纲领和完整封域地图见 [governance/domain.md](governance/domain.md)，封域契约见 [governance/bailiwick.md](governance/bailiwick.md)。
 
-This repository is maintained manually. It carries no product workflow,
-release declaration, or Plumb configuration.
+本仓库手工维护，禁止添加产品工作流、发布声明或 Plumb 配置。
