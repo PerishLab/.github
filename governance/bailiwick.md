@@ -56,6 +56,7 @@ H1 与七段 H2 均沿用单字骨架，对应 Standing 五项条件及 Charter 
 - 可选根级唯一 `README.md`，以及根级符合合规要求的 `LICENSE` 和 `CREDITS.md`。
 - 复杂语言、协议或设计系统可用根级唯一 `DESIGN.md`，由 `AGENTS.md` 的 `## Authorities` 显式指认。该文件只写规格，禁写路线图或复述 Charter。
 - 专设 `magic` 铅室封域允许为每个不可约底层算子配备伴生证明手册 `.md`，须由其 `AGENTS.md` 的 `## Authorities` 显式纳管；该手册仅记录数学/硬件推导、位布局、误差/溢出边界与退化条件。
+- 专设 `workshop` 本机环境封域允许保有其设备、实例与域知识包 Markdown（`devices/**/*.md`、`instances/**/*.md`、`skills/workshop/**/*.md`），须由其 `AGENTS.md` 的 `## Authorities` 显式纳管。
 
 除上述受控例外外，其余受管封域继续严禁散落局部 Markdown，禁止自由命名的 `ARCHITECTURE.md`、`docs/*.md`、`CLAUDE.md` 及子目录嵌套的 `AGENTS.md`。
 
