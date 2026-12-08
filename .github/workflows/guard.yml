@@ -41,6 +41,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/install-control.sh"
           "$RUNNER_TEMP/install-control.sh" plumb PLUMB
           "$RUNNER_TEMP/install-control.sh" ectropy ECTROPY
+          "$RUNNER_TEMP/install-control.sh" simplex SIMPLEX
           mkdir -p "$RUNNER_TEMP/guard-diagnostics"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
@@ -89,6 +90,7 @@ jobs:
             echo "::notice::Plumb stable channel rolled over during Guard; reinstalling controls and retrying Guard once."
             "$RUNNER_TEMP/install-control.sh" plumb PLUMB
             "$RUNNER_TEMP/install-control.sh" ectropy ECTROPY
+            "$RUNNER_TEMP/install-control.sh" simplex SIMPLEX
             status=0
             plumb guard --json --diagnostic "$RUNNER_TEMP/guard-diagnostics/guard-retry.jsonl" > "$RUNNER_TEMP/guard-runtime.json" || status=$?
             cat "$RUNNER_TEMP/guard-runtime.json"

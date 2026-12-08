@@ -333,7 +333,7 @@ Guard 用 `--json` 运行，将运行时文档写入 Job 日志并保持命令�
 
 私有 `@perishlab` npm 包使用组织 secret `PERISHLAB_PACKAGES_READ`（classic `read:packages` token）读取，Job token 无需包权限。公开 Images 环境无需 registry 凭据，引用其 `stable` tag，由 Wharf 分发 Images stable 时推进。Job 日志须记录实际运行的镜像 digest。
 
-工作流运行的全部第一方内容跟随最新 stable。Images 环境用 `stable` tag，Plumb 和 Ectropy 用各自管理器的 stable channel。Guard 证据绑定实际运行的 Plumb、Ectropy，Job 日志记录镜像 digest，每个提交均可查到确切裁决依据。收紧规则的 stable 一经分发即应使受影响拉取请求变红，禁止为规避此信号而固定版本。
+工作流运行的全部第一方内容跟随最新 stable。Images 环境用 `stable` tag，Plumb、Ectropy 和 Simplex 用各自管理器的 stable channel。Guard 证据绑定实际运行的 Plumb、Ectropy 及适用工作区的 Simplex，Job 日志记录镜像 digest，每个提交均可查到确切裁决依据。收紧规则的 stable 一经分发即应使受影响拉取请求变红，禁止为规避此信号而固定版本。
 
 必需门禁的机制变更须经一次在新机制下成功的 PerishLab/plumb 真实 `plumb land` 才算完成。铺开责任方先承接 canary，避免其他会话的交付成为首个失败合并。将既有规则接入其他仓库时遵循下述验收。
 
