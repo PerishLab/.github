@@ -1,0 +1,13 @@
+# 已知的 #247、#252 仅证明地图登记，不证明封域设立事件；从今后记录。
+events = []
+
+# 格式示例，不是已发生事件，不计入 events。
+[example]
+effective_date = "2030-01-02"
+action = "Split"
+from = [{ domain = "old-domain", responsibilities = ["职责甲", "职责乙"] }]
+to = [
+  { domain = "new-domain-a", responsibilities = ["职责甲"] },
+  { domain = "new-domain-b", responsibilities = ["职责乙"] },
+]
+ruling = "https://github.com/PerishLab/.github/issues/999"
