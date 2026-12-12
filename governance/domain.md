@@ -1,6 +1,6 @@
 # 域纲领
 
-PerishLab 域的权威纲领：以哲学为纲，列全域不变量，并给出组织下全部现存仓库的封域地图。封域立身判据见 [bailiwick.md](bailiwick.md)。工单、规划、拉取请求、验收与分发治理见 [GOVERNANCE.md](../GOVERNANCE.md)。
+PerishLab 域的权威纲领：以哲学为纲，列全域不变量，并给出覆盖范围可复核的封域地图。封域立身判据见 [bailiwick.md](bailiwick.md)。工单、规划、拉取请求、验收与分发治理见 [GOVERNANCE.md](../GOVERNANCE.md)。
 
 ## 定义与核心命题
 
@@ -18,7 +18,7 @@ PerishLab 域的权威纲领：以哲学为纲，列全域不变量，并给出�
 
 ## 封域地图
 
-封域（[bailiwick](bailiwick.md)）是“一个被探索的能力边界问题绑定一个落地产品”的最小单元。本地图收录 `PerishLab` 组织现存全部仓库，与公开或私有等级无关。
+封域（[bailiwick](bailiwick.md)）是“一个被探索的能力边界问题绑定一个落地产品”的最小单元。地图以 `PerishLab` 现存仓库为核对范围，公开变更只采用可公开的信息。
 
 标注约定：`★` 表示高频核心热点封域；`[过渡冻结]` 表示仅维持存量用途；`[归档]` 表示已退役归档仓库。每条“核心不变量”单元格不超过 20 个 Unicode 字符。
 
@@ -66,9 +66,14 @@ PerishLab 域的权威纲领：以哲学为纲，列全域不变量，并给出�
 | `fleet` | — | 业务部署设备的声明、运维与恢复边界 |
 | `manifests` | — | 集群平台资源与非机密部署编排声明 |
 | `dynet` | — | 真实域名解析入站与节点池分流路由 |
+| `wangluo` | — | 纯 `.sx` 安全传输与非阻塞客户端 |
 | `osistack` | — | 按 OSI 分层的自研可替换协议栈 |
 | `codehull` | — | 基于 Keel 自托管的域内代码锻造厂 |
 | `posta` | — | 构建于 Keel 之上的库优先邮政协议 |
+
+Wangluo 负责纯 `.sx` 的现代安全传输与非阻塞网络客户端，已有下游海试消费记录。其章程以更高阶的形式化验证协议栈完整覆盖承诺、全生态无损迁移作为自身退役条件。[Wangluo 根章程](https://github.com/PerishLab/wangluo/blob/main/AGENTS.md) · [消费问题 #20](https://github.com/PerishLab/wangluo/issues/20)
+
+Osistack 仍承载现有分层协议栈契约。退役须满足 #245 的网络栈验收，完成 Wangluo N1–N6、通过 TLS 1.3 向量及真实 S3、GitHub API、LLM SSE 三端海试，并取得 Seatrial 薄消费者端到端海试准出回执。当前退役条件尚无结清证据，Osistack 保留现行条目。[Osistack 根章程](https://github.com/PerishLab/osistack/blob/main/AGENTS.md) · [产品契约 #3](https://github.com/PerishLab/osistack/issues/3) · [过渡验收 #245](https://github.com/PerishLab/.github/issues/245) · [海试准出 #165](https://github.com/PerishLab/seatrial/issues/165)
 
 ### 设计系统、品牌表达与前端偏好
 
@@ -97,6 +102,16 @@ PerishLab 域的权威纲领：以哲学为纲，列全域不变量，并给出�
 | 仓库 | 标注 | 核心不变量 |
 | --- | --- | --- |
 | `actions` | [归档] | 已退役归档的早期工作流仓库 |
+
+## 地图复核
+
+在建仓、改名、转移、归档、解除归档或封域分工及退出条件变更时复核地图。更新通过对应治理 Issue 和人工审查落地。
+
+1. 固定待比对的地图版本（候选树或 `PerishLab/.github` 默认分支提交）。从 GitHub 只读获取 `GET /orgs/PerishLab/repos?type=all&per_page=100`，跟随响应的 `Link` 中 `rel="next"` 至末页。核实组织归属，记录查询时段、可见范围、权限范围是否可证、分页是否结束。保留仓库的稳定 ID、规范名称、可见性、归档状态及默认分支供本次内存比对。
+2. 按大小写不敏感的仓库名称逐条比对地图仓库列和组织清单，保留原始拼写并先报告同名重复。报告可见仓库漏列、规范名称差异，以及地图 `[归档]` 标注与 GitHub `archived` 的差异。对清单未匹配的地图条目，用原名称定点读取仓库元数据并确认返回的规范名称和稳定 ID。仅在重定向或原生记录能证明同一仓库身份时报告改名或转移。
+3. 从仓库元数据确定默认分支和确切提交，读取该提交的根 `AGENTS.md`，核对其权责、Non-goals、原生记录及 Exit。仓库的归档状态与封域退役决定分别向 GitHub 仓库元数据和章程指向的原生决定取证。章程或决定不可读、退出条件未声明或达成情况不可核实，记录为未知。
+4. 权限不足、分页中断、读取失败或清单范围未经证实时，仍可报告已确认的差异，其余范围标为未知。清单缺席或单次 `404` 不能作为删条依据。只发布获准公开的事实及覆盖边界。清单和非公开材料仅供本次核对，不另存副本。
+5. 合入后回读默认分支的 `governance/domain.md` 和 `workshop domain --json`，核对提交、地图内容及章程入口。将 Workshop 版本、观察范围、差异和未知记入原治理 Issue。
 
 ## 权威路由
 
