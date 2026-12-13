@@ -1,5 +1,10 @@
 # 已知的 #247、#252 仅证明地图登记，不证明封域设立事件；从今后记录。
-events = []
+[[events]]
+effective_date = "2026-12-13"
+action = "Spawn"
+from = []
+to = [{ domain = "emlearn", responsibilities = ["实数 EML 表达式的结构共享、符号消解和原始定义条件"] }]
+ruling = "https://github.com/PerishLab/.github/issues/261"
 
 # 格式示例，不是已发生事件，不计入 events。
 [example]
