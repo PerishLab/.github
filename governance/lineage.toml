@@ -6,6 +6,13 @@ from = []
 to = [{ domain = "emlearn", responsibilities = ["实数 EML 表达式的结构共享、符号消解和原始定义条件"] }]
 ruling = "https://github.com/PerishLab/.github/issues/261"
 
+[[events]]
+effective_date = "2026-12-15"
+action = "Retire"
+from = [{ domain = "shumi", responsibilities = ["主从隔离的偏好判例代批与询问回执控制"] }]
+to = []
+ruling = "https://github.com/PerishLab/.github/issues/263"
+
 # 格式示例，不是已发生事件，不计入 events。
 [example]
 effective_date = "2030-01-02"
