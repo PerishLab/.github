@@ -33,15 +33,31 @@ jobs:
           prefix=$2
           manager="$RUNNER_TEMP/manage-$product.sh"
           curl -fsSL "https://releases.$product.perish.uk/manage.sh" -o "$manager"
+          tmpdir="$RUNNER_TEMP/tmp-$product"
+          mkdir -p "$tmpdir"
           env \
+            TMPDIR="$tmpdir" \
             "${prefix}_CHANNEL=stable" \
             "${prefix}_VERSION=" \
             sh "$manager" install
           EOF
-          chmod +x "$RUNNER_TEMP/install-control.sh"
-          "$RUNNER_TEMP/install-control.sh" plumb PLUMB
-          "$RUNNER_TEMP/install-control.sh" ectropy ECTROPY
-          "$RUNNER_TEMP/install-control.sh" simplex SIMPLEX
+          cat <<'EOF' > "$RUNNER_TEMP/install-controls.sh"
+          #!/bin/sh
+          set -eu
+          "$RUNNER_TEMP/install-control.sh" plumb PLUMB &
+          p1=$!
+          "$RUNNER_TEMP/install-control.sh" ectropy ECTROPY &
+          p2=$!
+          "$RUNNER_TEMP/install-control.sh" simplex SIMPLEX &
+          p3=$!
+          status=0
+          wait "$p1" || status=$?
+          wait "$p2" || status=$?
+          wait "$p3" || status=$?
+          exit "$status"
+          EOF
+          chmod +x "$RUNNER_TEMP/install-control.sh" "$RUNNER_TEMP/install-controls.sh"
+          "$RUNNER_TEMP/install-controls.sh"
           mkdir -p "$RUNNER_TEMP/guard-diagnostics"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
@@ -88,9 +104,7 @@ jobs:
           cat "$RUNNER_TEMP/guard-runtime.json"
           if [ "$status" -ne 0 ] && jq -e '.ok == false and .code == "guard.control.rollover"' "$RUNNER_TEMP/guard-runtime.json" >/dev/null 2>&1; then
             echo "::notice::Plumb stable channel rolled over during Guard; reinstalling controls and retrying Guard once."
-            "$RUNNER_TEMP/install-control.sh" plumb PLUMB
-            "$RUNNER_TEMP/install-control.sh" ectropy ECTROPY
-            "$RUNNER_TEMP/install-control.sh" simplex SIMPLEX
+            "$RUNNER_TEMP/install-controls.sh"
             status=0
             plumb guard --json --diagnostic "$RUNNER_TEMP/guard-diagnostics/guard-retry.jsonl" > "$RUNNER_TEMP/guard-runtime.json" || status=$?
             cat "$RUNNER_TEMP/guard-runtime.json"
@@ -129,7 +143,7 @@ jobs:
           name: ${{ steps.material.outputs.artifact }}
           path: ${{ steps.material.outputs.paths }}
           compression-level: 0
-          retention-days: 1
+          retention-days: 7
           if-no-files-found: error
 
       - name: Publish Guard diagnostics
