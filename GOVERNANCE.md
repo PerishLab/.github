@@ -315,7 +315,7 @@ Ectropy 保留既有结构、限额、注释、语法许可与禁用、测试规
 
 ## 组织工作流
 
-本仓库可承载由 GitHub ruleset 直接选取的组织治理工作流。此类工作流只负责提供方触发、固定调用已发布的控制面命令、发布该命令自身的证据，以及跨运行传输该命令自行声明的编译材料包。禁止包含产品门禁、仓库结构政策、发布生命周期、路径过滤或目标仓库调用方。
+本仓库可承载由 GitHub ruleset 直接选取的组织治理工作流。此类工作流只负责提供方触发、固定调用已发布的控制面命令、发布该命令自身的证据，以及跨运行传输该命令自行声明的编译材料包与只读规格对象缓存。禁止包含产品门禁、仓库结构政策、发布生命周期、路径过滤或目标仓库调用方。
 
 本仓库没有产品，因此本仓库中的该 Job 跳过，本仓库的 Issue 仍遵循本文。ruleset 在目标仓库的事件上下文中运行同一源码。
 
@@ -323,11 +323,15 @@ Ectropy 保留既有结构、限额、注释、语法许可与禁用、测试规
 
 有根级 `Cargo.lock` 的仓库启用 Guard 编译缓存（`PLUMB_GUARD_COMPILER_CACHE=sccache`），并用已发布的 `plumb cache transport` 声明、恢复及保存编译材料。产品拥有不透明材料包、键、身份、内容验证与新鲜度，工作流只传输声明的路径。当前确切容器 ID 供 Plumb 独立观察并绑定不可变镜像。禁止通过材料包传输源码工作树、Git 管理数据、租约或 Guard 裁决。仅在 Guard 成功后发布有内容的材料。缺失、拒绝、过期或被逐出的材料仅影响性能。
 
-GitHub cache 受 ref 约束。此工作流用仓库 artifact 传输材料。Plumb 核实一次成功的权威 Guard 尝试所绑定的确切 head 树位于已抓取的默认分支历史时，新 PR 可取其材料包。读取须有 `actions: read`，Job 保留 `contents: read`，没有写权限。单独发布 artifact 不建立默认分支验收或当前裁决。Plumb 限制查找与下载，验证 artifact digest 和材料包，并将读凭据与仓库执行及 artifact 存储隔离。查找、恢复或保存失败时仍须运行实际 Guard。材料 artifact 一天后过期，传输压缩归 Plumb。禁止把同一材料重复上传至 Actions cache，以免增加时间和存储开销且无法为新 PR 提供共享预热。禁止新增默认分支填充工作流或目标仓库工作流。
+根级 `simplex.toml` 受管的 Pure Simplex 工作区可用 `plumb cache transport` 声明、打包及恢复只读验证规格对象缓存。恢复后须按内容寻址的 SHA-256 摘要逐项离线复验。
+
+GitHub cache 受 ref 约束。此工作流用仓库 artifact 传输材料。Plumb 核实一次成功的权威 Guard 尝试所绑定的确切 head 树位于已抓取的默认分支历史时，新 PR 可取其材料包。读取须有 `actions: read`，Job 保留 `contents: read`，没有写权限。单独发布 artifact 不建立默认分支验收或当前裁决。Plumb 限制查找与下载，验证 artifact digest 和材料包，并将读凭据与仓库执行及 artifact 存储隔离。查找、恢复或保存失败时仍须运行实际 Guard。材料 artifact 七天后过期，传输压缩归 Plumb。禁止把同一材料重复上传至 Actions cache，以免增加时间和存储开销且无法为新 PR 提供共享预热。禁止新增默认分支填充工作流或目标仓库工作流。
 
 Guard 用 `--json` 运行，将运行时文档写入 Job 日志并保持命令退出状态。仅在成功时，Job 尝试上传可复用副本为运行 artifact `guard-runtime`，供 Wharf 发布计划在完全相同的包组合上复用裁决。Wharf 以自行解析的组合复核该文档，且独占自身记录的写入权。工作流没有 Wharf 凭据，只具 `contents: read` 与 `actions: read`。
 
 副本限一分钟尽力上传，失败记警告，原成功裁决仍有效。复用证据缺失、过期、不可读或未通过鉴定时均不授予通过。在没有其他合格记录时，Wharf 在自身确切准备快照上运行 full/head Guard。实际 Guard 失败仍阻止交付。冻结计划所需证据及 Wharf 的权威计划、workload 和发布写入均为硬性要求，缺失或失败不得当作缓存未命中。
+
+组织 CI Guard 禁止读取或信任任何本地 `Plumb-Guard-Proof`。仅在远端全强度洁净室模式（`PLUMB_GUARD_STRENGTH=full`、`PLUMB_GUARD_BOUNDARY=head`）下，才可用只读 `actions: read` 从同仓库、同工作流的成功运行中读取 `guard-runtime` artifact，复用未改域的动作裁决。源运行绑定的确切 head 树须位于已抓取的默认分支历史内。`repository`、`plumb`、`depot` 世代、`platform`、`ci-latest` 第一方包解析组合、不可变容器镜像摘要及单动作 `(name, input, world)` 须逐字段全等。运行时证据与诊断均须记录复用的源运行标识。任何字段失配、包滚动、拉取失败或摘要异常均须回退至完整实跑。
 
 工作流还要求已发布的 Plumb Guard 和材料传输命令在源码工作树外写有界诊断记录，每次调用新建文件。报告记录单调时钟的阶段预算、可用输入和工具身份、复用情况与部分采集，禁止据此批准裁决或材料复用。既有套件输出仍留在 Job 日志。独立的 `guard-diagnostic-<attempt>` artifact 在成功、失败或取消后尽力发布，上传限一分钟，保留十四天。诊断不得改变验证退出状态、必需检查或权限。未记录结束、artifact 缺失或过期、runner 被终止均标作部分证据或未知。排队、Job 及上传耗时与尝试归属以提供方 Job 和 step 记录为准。
 
