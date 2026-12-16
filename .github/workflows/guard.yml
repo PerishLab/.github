@@ -76,7 +76,7 @@ jobs:
 
       - name: Declare Guard material transport
         id: material
-        if: hashFiles('Cargo.lock') != ''
+        if: hashFiles('Cargo.lock', 'simplex.toml') != ''
         continue-on-error: true
         env:
           PLUMB_GUARD_CONTAINER: ${{ job.container.id }}
