@@ -13,6 +13,13 @@ from = [{ domain = "shumi", responsibilities = ["主从隔离的偏好判例代�
 to = []
 ruling = "https://github.com/PerishLab/.github/issues/263"
 
+[[events]]
+effective_date = "2026-12-19"
+action = "Spawn"
+from = []
+to = [{ domain = "bianxiu", responsibilities = ["单个本地编码会话的轮次推进、shell 命令确认与回执核对、compact 上下文压缩及中断恢复"] }]
+ruling = "https://github.com/PerishLab/.github/issues/269"
+
 # 格式示例，不是已发生事件，不计入 events。
 [example]
 effective_date = "2030-01-02"
